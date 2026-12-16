@@ -537,8 +537,11 @@
       var input = document.getElementById("adminGateInput");
       var err = document.getElementById("adminGateErr");
       var btn = document.getElementById("adminGateBtn");
-      // 后台密码 SHA-256 哈希（默认密码 htblog2026，修改此哈希即可更换密码）
-      var PASS_HASH = "9235cf5b06e091dc1631f7fef317e988f55c126ebea5d42e61fc44d9521fdc43";
+      // 后台密码 SHA-256 哈希（修改此数组即可更换密码）
+      var PASS_HASHES = [
+        "606303a89d534f01a4683a71d3d482bbb8f00ce2b440ad483f9d653c77ad4a53",
+        "610c85f2ae6c142407eea4d61ad6318c481f0cbdd68f0b9b9735120e70833b52"
+      ];
       gate.hidden = false;
       function sha256(text) {
         var data = new TextEncoder().encode(text);
@@ -550,7 +553,7 @@
         var val = input.value;
         if (!val) { err.hidden = false; err.textContent = "请输入密码"; input.focus(); return; }
         sha256(val).then(function (hash) {
-          if (hash === PASS_HASH) {
+          if (PASS_HASHES.indexOf(hash) !== -1) {
             sessionStorage.setItem("blog_admin_auth", "ok");
             document.documentElement.classList.remove("admin-locked");
             gate.hidden = true;
