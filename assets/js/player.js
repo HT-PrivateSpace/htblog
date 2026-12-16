@@ -23,13 +23,9 @@ const PLAYER_MODES = {
   random: { label: "随机播放", icon: PLAYER_ICONS.random }
 };
 
-const CDN_BASE = "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/";
-
 const Player = {
   audio: null,
   playlist: [],
-  CDN_BASE: CDN_BASE,
-  _cdnFailed: false,
   currentIndex: 0,
   isPlaying: false,
   playMode: "loop",
@@ -231,14 +227,9 @@ const Player = {
     }
   },
 
-  // 线上环境音频走 jsDelivr CDN（国内比 GitHub Pages 快很多），本地预览保持相对路径
+  // 直接使用站点同源资源（音频已压缩为 128kbps，GitHub Pages 可稳定播放）
   resolveTrackSrc(src) {
-    if (!src) return src;
-    if (/^https?:\/\//i.test(src)) return src;
-    const host = location.hostname;
-    const isLocal = this._cdnFailed || window.__blogCdnFailed || host === "localhost" || host === "127.0.0.1" || host === "";
-    if (isLocal) return src;
-    return this.CDN_BASE + src.replace(/^\/+/, "");
+    return src || "";
   },
 
   loadTrack(index, autoplay = true) {
@@ -1342,24 +1333,6 @@ const Player = {
         if (durEl) durEl.textContent = this.formatTime(dur);
       }
       this.syncExtraProgress();
-    });
-
-    // CDN 加载失败时自动回退到站点本地音频
-    this._onAudio("error", () => {
-      const cur = this.audio.currentSrc || this.audio.src || "";
-      if (cur.indexOf("cdn.jsdelivr.net") === -1) return;
-      const track = this.playlist[this.currentIndex];
-      if (!track || !track.src) return;
-      this._cdnFailed = true;
-      window.__blogCdnFailed = true;
-      const wasPlaying = this.isPlaying;
-      const savedTime = this.audio.currentTime || 0;
-      const resume = () => {
-        if (savedTime > 0.2) { try { this.audio.currentTime = savedTime; } catch (e) {} }
-        if (wasPlaying) this.play();
-      };
-      this.audio.addEventListener("loadedmetadata", resume, { once: true });
-      this.audio.src = track.src;
     });
 
     this._onAudio("play", () => {

@@ -26,31 +26,12 @@
     var savedTime = Number(state.time) || 0;
     var target = savedTime > 0.2 ? savedTime : 0;
     var localSrc = state.src;
-    var host = location.hostname;
-    var isLocal = host === "localhost" || host === "127.0.0.1" || host === "";
     var baseSrc = localSrc;
-    if (!isLocal && !/^https?:\/\//i.test(localSrc)) {
-      baseSrc = "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/" + localSrc.replace(/^\/+/, "");
-    }
     var src = baseSrc;
     if (target > 0) {
       src += (src.indexOf("#") === -1 ? "#" : "&") + "t=" + target.toFixed(2);
     }
     audio.src = src;
-
-    // CDN 不可用时回退到本地音频
-    audio.addEventListener("error", function () {
-      if (!audio.src || audio.src.indexOf("cdn.jsdelivr.net") === -1) return;
-      window.__blogCdnFailed = true;
-      audio.dataset.boot = "0";
-      var fallback = localSrc;
-      if (target > 0) fallback += (fallback.indexOf("#") === -1 ? "#" : "&") + "t=" + target.toFixed(2);
-      audio.src = fallback;
-      try {
-        var p = audio.play();
-        if (p && typeof p.catch === "function") p.catch(function () {});
-      } catch (e) {}
-    });
 
     function requestPlay() {
       try {

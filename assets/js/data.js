@@ -9,7 +9,7 @@ const DB = {
       id: 1,
       title: "春日来信：在江南的烟雨里看花",
       excerpt: "三月的江南，细雨绵绵，粉墙黛瓦间桃花杏花次第开放。这是一份写给春天的私信，记录那些在雨中漫步、在花下驻足的温柔时光。",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_c918ecb9b77258d3.jpg",
+      cover: "assets/images/img_c918ecb9b77258d3.webp",
       content: `<p>三月，江南的雨下得缠绵。撑一把伞沿着青石板路慢慢走，粉墙黛瓦的缝隙里钻出几枝桃花，浅粉的花瓣被雨水打湿，落在伞沿上，又轻轻滑落。</p><p>清晨的西园最是安静，只有一两位老人在亭子里喝茶。湖面上的雾气还没散开，远处的拱桥若隐若现，像一幅没干透的水墨画。</p><h2>桃花与杏花的对话</h2><p>桃花开得热烈，杏花却开得含蓄。它们在同一片春光里，却说着不同的语言。桃花是少女的笑靥，杏花是诗人的低吟。</p><blockquote>春风又绿江南岸，明月何时照我还。——王安石</blockquote><p>沿着河岸走，柳枝垂到水面，风一吹，像在拨弄一根根琴弦。鸭子在水面游过，划出两道浅浅的波纹，那是春天写在水上的诗。</p><h2>雨中的茶馆</h2><p>找一家临河的茶馆坐下，点一壶碧螺春。窗外雨声淅沥，茶香在小小的茶室里飘散。老板娘端来一碟青团，绿色的外皮透着艾草的清香，咬一口，是豆沙的甜。</p><p>春天，其实从来不在远方，它就在这一杯茶、一碟青团、一场雨里。</p>`,
       author: "HT",
       category: "随笔",
@@ -21,7 +21,7 @@ const DB = {
       id: 2,
       title: "夏日手记：海边的午后与一本书",
       excerpt: "夏天的海边，阳光把沙滩晒得滚烫。带一本厚厚的小说，躲在遮阳伞下，听海浪一遍遍拍打岸边。这是属于夏天独有的慵懒时光。",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_1c603a3a369928a0.jpg",
+      cover: "assets/images/img_1c603a3a369928a0.webp",
       content: `<p>盛夏的午后，海边的阳光烈得刺眼。赤脚踩在沙滩上，沙子被晒得滚烫，走几步就要踮起脚尖，像在和大地跳一支笨拙的舞。</p><p>找一顶遮阳伞，铺开一条大毛巾，把厚厚的小说摊在膝头。海风翻动书页，比手还勤快。</p><h2>海浪的节拍</h2><p>海浪一遍又一遍拍打岸边，像一位固执的说书人，把同一个故事讲了一千遍。可每一遍都不同——有的浪花温柔，像在耳语；有的浪花凶猛，像在咆哮。</p><blockquote>面朝大海，春暖花开。——海子</blockquote><p>读完一章，抬头望海。远处有一艘白色小船，在浪里上下起伏，像一片漂浮的叶子。海鸥从头顶掠过，叫声清亮，划破午后的沉闷。</p><h2>冰镇西瓜的甜</h2><p>傍晚时分，从冰桶里抱出一只西瓜，一刀切开，红瓤黑籽，汁水四溢。咬一口，凉意从舌尖蔓延到全身，这是夏天最诚实的礼物。</p>`,
       author: "HT",
       category: "随笔",
@@ -33,7 +33,7 @@ const DB = {
       id: 3,
       title: "秋日私语：银杏树下的金色午后",
       excerpt: "深秋的银杏大道，满地金黄。踩着落叶沙沙作响，阳光透过枝叶洒下斑驳的光影。秋天总是带着一种温柔的忧伤。",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_36be2ff7b226ec5f.jpg",
+      cover: "assets/images/img_36be2ff7b226ec5f.webp",
       content: `<p>十月底，城东的银杏大道开始变色。先是叶尖泛黄，然后整个叶面变成明亮的金黄，最后纷纷扬扬地落下，铺成一条金色的地毯。</p><p>踩在上面，沙沙作响，像在翻开一本旧书。</p><h2>落叶的旅程</h2><p>每一片落叶都走过一段长长的旅程——从春天的嫩芽，到夏天的浓荫，再到秋天的金黄。最后它落下来，回归泥土，成为来年新叶的养分。</p><blockquote>自古逢秋悲寂寥，我言秋日胜春朝。——刘禹锡</blockquote><p>有人觉得秋天是凋零，可我更愿意把它看作完成。每片叶子在落下前，都把自己最绚烂的颜色献给了天空。</p><h2>银杏果的香</h2><p>巷口的老婆婆在卖烤银杏果。小小的炭炉上，铁网里烤着白果，外壳裂开，飘出一股特殊的香。十块钱一袋，捧在手里暖暖的。</p>`,
       author: "HT",
       category: "随笔",
@@ -45,7 +45,7 @@ const DB = {
       id: 4,
       title: "冬日笔记：雪夜与一盏灯",
       excerpt: "北方的冬夜，窗外飘着雪。屋内一盏暖黄的灯，一本书，一杯热茶。这是冬天独有的安静与温柔，连时间都放慢了脚步。",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_415c558f33b2b714.jpg",
+      cover: "assets/images/img_415c558f33b2b714.webp",
       content: `<p>北方的冬夜，雪总是下得安静。从窗里望出去，路灯下的雪花像无数只飞舞的小蛾，围着光团打转。</p><p>屋里烧着暖气，可还是想点一盏台灯。暖黄的光晕开在书页上，文字也跟着柔和起来。</p><h2>雪夜的安静</h2><p>雪能吸音。一场大雪过后，整座城市都安静下来，连汽车的喇叭声都被吞没了。只剩偶尔传来的雪压断树枝的轻响，像夜的呼吸。</p><blockquote>晚来天欲雪，能饮一杯无？——白居易</blockquote><p>泡一杯红茶，看茶叶在热水里慢慢舒展，像一朵花重新开放。茶香混着书页的纸香，是冬天最让人安心的味道。</p><h2>窗上的霜花</h2><p>清晨醒来，窗玻璃上结了一层霜花。指尖轻轻一按，就能印出一个清晰的指纹。这是冬天写在玻璃上的诗，读一遍，就觉得世界又温柔了几分。</p>`,
       author: "HT",
       category: "随笔",
@@ -57,7 +57,7 @@ const DB = {
       id: 5,
       title: "关于慢生活：在快节奏里找到自己的步调",
       excerpt: "我们总是在赶路，却忘了停下来看看风景。慢生活不是逃避，而是在喧嚣里给自己留一个呼吸的间隙，找回属于自己的节奏。",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_a908249a8d63098d.jpg",
+      cover: "assets/images/img_a908249a8d63098d.webp",
       content: `<p>朋友圈里总有人晒加班到深夜的照片，地铁里每个人都低头看手机，步履匆匆。我们都在赶路，赶向一个又一个的目标。</p><p>可你有没有想过，我们到底在赶什么？</p><h2>慢不是懒</h2><p>慢生活，不是让你躺平、什么都不做。而是给自己一个停顿——读完一页书再翻下一页，吃完一口饭再吃下一口。</p><blockquote>慢慢来，比较快。</blockquote><p>焦虑的根源，是把别人的节奏当成了自己的。可每个人的花期不同，有人在春天开，有人在秋天开，不必同一时间绽放。</p><h2>三个小练习</h2><p>1. 每天留 15 分钟，什么也不做，只发呆或者散步。<br>2. 吃饭时不看手机，认真咀嚼每一口。<br>3. 睡前写三件今天让你感激的小事。</p>`,
       author: "HT",
       category: "生活",
@@ -69,7 +69,7 @@ const DB = {
       id: 6,
       title: "光影手记：用手机拍出有故事的照片",
       excerpt: "好的照片不在于设备，而在于你看世界的方式。一部手机，一双会观察的眼睛，就能记录下生活里那些动人的光影瞬间。",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_b2cf3cc10927251f.jpg",
+      cover: "assets/images/img_b2cf3cc10927251f.webp",
       content: `<p>很多人觉得，要拍出好照片，必须得有专业的相机。其实不然。手机已经成了我们最顺手的记录工具，关键在于——你有没有学会用眼睛去看。</p><h2>光是照片的灵魂</h2><p>摄影这两个字，"摄"的是光。同样一面墙，清晨的光、中午的光、傍晚的光，拍出来是三种完全不同的味道。</p><blockquote>摄影是用光作画。</blockquote><p>黄金时刻（日出后一小时、日落前一小时）的光最柔和，是拍照的最好时机。</p><h2>构图的小窍门</h2><p>三分法、引导线、对称、框架……这些都是构图的基础。但更重要的是——你拍这张照片时，想说的是什么？先想清楚要表达什么，再去构图。</p>`,
       author: "HT",
       category: "摄影",
@@ -84,45 +84,45 @@ const DB = {
     {
       id: 1,
       title: "2026年春 · 江南花事",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_0a6f97e5af82dbc5.jpg",
+      cover: "assets/images/img_0a6f97e5af82dbc5.webp",
       season: "2026年春",
       photos: [
-        { id: 101, title: "雨中的桃花", date: "2026-03-20", desc: "细雨打湿的花瓣，透着晶莹的光。", cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_b19ad4e64e495bb6.jpg" },
-        { id: 102, title: "青石板路", date: "2026-03-22", desc: "湿漉漉的青石板，倒映着白墙。", cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_bc75b8abef64044c.jpg" },
-        { id: 103, title: "河岸柳色", date: "2026-03-25", desc: "新绿的柳枝垂到水面，风一吹便荡开涟漪。", cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_e32c41bfdc262c02.jpg" },
-        { id: 104, title: "茶馆一隅", date: "2026-03-28", desc: "临河茶馆的窗，框出一幅春天的画。", cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_9e047fdbc5794151.jpg" }
+        { id: 101, title: "雨中的桃花", date: "2026-03-20", desc: "细雨打湿的花瓣，透着晶莹的光。", cover: "assets/images/img_b19ad4e64e495bb6.webp" },
+        { id: 102, title: "青石板路", date: "2026-03-22", desc: "湿漉漉的青石板，倒映着白墙。", cover: "assets/images/img_bc75b8abef64044c.webp" },
+        { id: 103, title: "河岸柳色", date: "2026-03-25", desc: "新绿的柳枝垂到水面，风一吹便荡开涟漪。", cover: "assets/images/img_e32c41bfdc262c02.webp" },
+        { id: 104, title: "茶馆一隅", date: "2026-03-28", desc: "临河茶馆的窗，框出一幅春天的画。", cover: "assets/images/img_9e047fdbc5794151.webp" }
       ]
     },
     {
       id: 2,
       title: "2025年夏 · 海岛日记",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_0e3d506e4b723195.jpg",
+      cover: "assets/images/img_0e3d506e4b723195.webp",
       season: "2025年夏",
       photos: [
-        { id: 201, title: "正午的海", date: "2025-07-15", desc: "阳光直射的海面，蓝得发亮。", cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_a83b7692d03aa9e8.jpg" },
-        { id: 202, title: "沙滩脚印", date: "2025-07-16", desc: "留在沙滩上的脚印，很快被浪抚平。", cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_bba3cc322a9397c2.jpg" },
-        { id: 203, title: "黄昏的渔船", date: "2025-07-18", desc: "归航的渔船，剪影在橘色的天光里。", cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_f1810f542040cdc7.jpg" }
+        { id: 201, title: "正午的海", date: "2025-07-15", desc: "阳光直射的海面，蓝得发亮。", cover: "assets/images/img_a83b7692d03aa9e8.webp" },
+        { id: 202, title: "沙滩脚印", date: "2025-07-16", desc: "留在沙滩上的脚印，很快被浪抚平。", cover: "assets/images/img_bba3cc322a9397c2.webp" },
+        { id: 203, title: "黄昏的渔船", date: "2025-07-18", desc: "归航的渔船，剪影在橘色的天光里。", cover: "assets/images/img_f1810f542040cdc7.webp" }
       ]
     },
     {
       id: 3,
       title: "2025年秋 · 银杏物语",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_a3e977de6e89794d.jpg",
+      cover: "assets/images/img_a3e977de6e89794d.webp",
       season: "2025年秋",
       photos: [
-        { id: 301, title: "满地金黄", date: "2025-11-08", desc: "银杏叶铺成的金色地毯。", cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_fd45aa74328af2da.jpg" },
-        { id: 302, title: "枝头最后一叶", date: "2025-11-12", desc: "枝头上摇摇欲坠的最后一片叶。", cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_3d394f3229ba38a8.jpg" },
-        { id: 303, title: "秋日长椅", date: "2025-11-15", desc: "长椅上落满金黄的落叶，像一封没寄出的信。", cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_a077d1d5d7a042fb.jpg" }
+        { id: 301, title: "满地金黄", date: "2025-11-08", desc: "银杏叶铺成的金色地毯。", cover: "assets/images/img_fd45aa74328af2da.webp" },
+        { id: 302, title: "枝头最后一叶", date: "2025-11-12", desc: "枝头上摇摇欲坠的最后一片叶。", cover: "assets/images/img_3d394f3229ba38a8.webp" },
+        { id: 303, title: "秋日长椅", date: "2025-11-15", desc: "长椅上落满金黄的落叶，像一封没寄出的信。", cover: "assets/images/img_a077d1d5d7a042fb.webp" }
       ]
     },
     {
       id: 4,
       title: "2026年冬 · 雪夜独白",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_da370d28ad303656.jpg",
+      cover: "assets/images/img_da370d28ad303656.webp",
       season: "2026年冬",
       photos: [
-        { id: 401, title: "窗外的雪", date: "2026-01-12", desc: "路灯下纷飞的雪花，像无数小蛾。", cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_296eab17e21299a3.jpg" },
-        { id: 402, title: "窗上的霜花", date: "2026-01-13", desc: "清晨玻璃上结出的霜花，自然的诗。", cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_4af0abb4a35c00ff.jpg" }
+        { id: 401, title: "窗外的雪", date: "2026-01-12", desc: "路灯下纷飞的雪花，像无数小蛾。", cover: "assets/images/img_296eab17e21299a3.webp" },
+        { id: 402, title: "窗上的霜花", date: "2026-01-13", desc: "清晨玻璃上结出的霜花，自然的诗。", cover: "assets/images/img_4af0abb4a35c00ff.webp" }
       ]
     }
   ],
@@ -136,7 +136,7 @@ const DB = {
       id: 2,
       title: "淡想",
       author: "周童",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/album_boli.jpg",
+      cover: "assets/images/album_boli.webp",
       src: "assets/audio/danxiang.mp3",
       duration: "4:04",
       lyrics: []
@@ -145,7 +145,7 @@ const DB = {
       id: 3,
       title: "同花顺",
       author: "林倛玉",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/album_boli.jpg",
+      cover: "assets/images/album_boli.webp",
       src: "assets/audio/tonghuashun.mp3",
       duration: "3:58",
       lyrics: []
@@ -154,7 +154,7 @@ const DB = {
       id: 4,
       title: "我不难过",
       author: "孙燕姿",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/album_boli.jpg",
+      cover: "assets/images/album_boli.webp",
       src: "assets/audio/wobunanguo.mp3",
       duration: "5:20",
       lyrics: []
@@ -163,7 +163,7 @@ const DB = {
       id: 5,
       title: "你想要的",
       author: "颜人中",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/album_boli.jpg",
+      cover: "assets/images/album_boli.webp",
       src: "assets/audio/nixiangyaode.mp3",
       duration: "3:52",
       lyrics: []
@@ -172,7 +172,7 @@ const DB = {
       id: 6,
       title: "永不失联的爱",
       author: "Eric周兴哲",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/album_boli.jpg",
+      cover: "assets/images/album_boli.webp",
       src: "assets/audio/yongbushilian.mp3",
       duration: "4:19",
       lyrics: []
@@ -181,7 +181,7 @@ const DB = {
       id: 7,
       title: "圣诞结",
       author: "陈奕迅",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/album_boli.jpg",
+      cover: "assets/images/album_boli.webp",
       src: "assets/audio/shengdanjie.mp3",
       duration: "4:42",
       lyrics: []
@@ -190,7 +190,7 @@ const DB = {
       id: 1,
       title: "玻璃",
       author: "Gareth.T",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/album_boli.jpg",
+      cover: "assets/images/album_boli.webp",
       src: "assets/audio/boli.mp3",
       duration: "3:05",
       lyrics: [
@@ -330,7 +330,7 @@ const DB = {
       localStorage.setItem("blog_settings", JSON.stringify(this.settings));
     }
     // 音乐数据版本控制：版本号变化时强制刷新（避免 localStorage 缓存旧音乐）
-    const MUSIC_VERSION = "v7_playlist_danxiang_first";
+    const MUSIC_VERSION = "v8_webp_covers";
     if (localStorage.getItem("blog_music_version") !== MUSIC_VERSION) {
       localStorage.setItem("blog_music", JSON.stringify(this.music));
       localStorage.setItem("blog_music_version", MUSIC_VERSION);
@@ -344,13 +344,13 @@ const DB = {
       localStorage.setItem("blog_settings_version", SETTINGS_VERSION);
     }
     // 文章数据版本控制：作者等默认值变化时强制刷新
-    const ARTICLES_VERSION = "v4_local_images";
+    const ARTICLES_VERSION = "v5_webp_images";
     if (localStorage.getItem("blog_articles_version") !== ARTICLES_VERSION) {
       localStorage.setItem("blog_articles", JSON.stringify(this.articles));
       localStorage.setItem("blog_articles_version", ARTICLES_VERSION);
     }
     // 相册数据版本控制：图片本地化后强制刷新
-    const ALBUMS_VERSION = "v5_real_photos";
+    const ALBUMS_VERSION = "v6_webp_images";
     if (localStorage.getItem("blog_albums_version") !== ALBUMS_VERSION) {
       localStorage.setItem("blog_albums", JSON.stringify(this.albums));
       localStorage.setItem("blog_albums_version", ALBUMS_VERSION);
@@ -466,7 +466,7 @@ Object.assign(DB, {
     {
       id: 101,
       title: "春遇江南：苏州园林与西湖烟雨",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_f5b0400d1a9a3d4e.jpg",
+      cover: "assets/images/img_f5b0400d1a9a3d4e.webp",
       excerpt: "三月的江南，园林里的红梅刚刚谢幕，桃花已迫不及待地开满了西湖岸边。一场春雨过后，整座城市像一幅水墨画。",
       content: `<p>三月中旬，我从杭州出发，坐了半小时高铁到达苏州。清晨的拙政园还没什么游客，只有鸟鸣和远处飘来的茶香。</p><p>红梅刚刚谢幕，新芽已经挂上枝头。园林里的假山、池塘、回廊，每一处都经过精心设计，一步一景。</p><h2>西湖的烟雨</h2><p>回到杭州，正赶上一场细雨。租了一条小船，在西湖上慢慢荡。远处的雷峰塔在雾里若隐若现，岸边的桃花被雨水打湿，落英缤纷。</p><blockquote>欲把西湖比西子，淡妆浓抹总相宜。</blockquote><p>傍晚去了河坊街，老字号的糕点铺前排着长队。买了一盒龙井茶酥，甜而不腻，配着西湖的夜色，刚刚好。</p>`,
       season: "spring",
@@ -481,7 +481,7 @@ Object.assign(DB, {
     {
       id: 102,
       title: "夏日避暑记：莫干山与千岛湖",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_2b6fa47761b0e468.jpg",
+      cover: "assets/images/img_2b6fa47761b0e468.webp",
       excerpt: "七月的杭州热得像蒸笼，逃去莫干山的竹林里躲了三天。千岛湖的湖水清得能看见底，是夏天最美好的样子。",
       content: `<p>七月的杭州，地表温度接近 40°C。收拾好行李，一路向北，两个小时后到达莫干山脚下。</p><p>盘山公路绕了十八弯，越往上走越凉快。到半山腰的时候，已经能听到竹林里的风声了。</p><h2>竹林里的午后</h2><p>民宿藏在竹林深处，推开窗就是满眼的绿。搬一把竹椅坐在廊下，听竹叶沙沙地响，连时间都慢了下来。</p><h2>千岛湖的蓝</h2><p>第二天去了千岛湖。湖水清得难以置信，船开过去，浪花里能看见游动的小鱼。找了一家湖边的农家乐，吃了最新鲜的鱼头汤。</p>`,
       season: "summer",
@@ -496,7 +496,7 @@ Object.assign(DB, {
     {
       id: 103,
       title: "秋日摄影：京都红叶与银杏大道",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_299d211d2d2251a1.jpg",
+      cover: "assets/images/img_299d211d2d2251a1.webp",
       excerpt: "十一月的京都，红枫与银杏同时登场。清晨的岚山竹林薄雾未散，东福寺的通天桥上，红叶像一片燃烧的海。",
       content: `<p>十一月初，京都的秋天进入了最美的时节。枫叶渐红，银杏转黄，整座古都像被打翻了调色盘。</p><h2>岚山的晨雾</h2><p>清晨五点半出门，赶往岚山。到达时竹林里还飘着薄雾，阳光从竹叶缝隙里洒下来，像一束束金色的光柱。</p><h2>东福寺的红叶</h2><p>东福寺的通天桥是京都赏枫的最佳地点之一。站在桥上向下望，红叶铺满了整个山谷，红得像一片燃烧的海。</p><blockquote>停车坐爱枫林晚，霜叶红于二月花。</blockquote><h2>银杏隧道</h2><p>京都御苑外的银杏大道，落叶铺成了金色的地毯。踩上去沙沙作响，是秋天最动听的声音。</p>`,
       season: "autumn",
@@ -511,7 +511,7 @@ Object.assign(DB, {
     {
       id: 104,
       title: "冬日温泉行：箱根的雪与汤",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_cf76ef1da259bfca.jpg",
+      cover: "assets/images/img_cf76ef1da259bfca.webp",
       excerpt: "一月的箱根，白雪覆盖了整个山区。在露天温泉里看着雪花飘落，身体泡得通红，头上却顶着一片白雪——这就是冬天最极致的享受。",
       content: `<p>一月中旬，箱根迎来了今冬的第一场大雪。从东京坐小田急浪漫特快，一个半小时就到了。</p><h2>雪中的温泉</h2><p>住进一家半山腰的老旅馆。换上浴衣，踩着木屐走过雪地里的石板路，就到了露天温泉。</p><p>温泉水 42°C，身体一泡进去就红透了。头顶飘着雪花，落在脸上凉丝丝的，却化在水里变成一股暖意。</p><h2>箱根的夜</h2><p>夜晚的箱根很安静。旅馆的怀石料理一道道端上来，每一道都是艺术品。饭后在雪地里散散步，看远处的富士山被月光照亮。</p>`,
       season: "winter",
@@ -526,7 +526,7 @@ Object.assign(DB, {
     {
       id: 105,
       title: "春日赏花路线：云南罗平油菜花",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_1c085ae85ed68c76.jpg",
+      cover: "assets/images/img_1c085ae85ed68c76.webp",
       excerpt: "二月底的云南，罗平的几十万亩油菜花同时开放，像一片金色的海洋。这是春天最早到来的地方。",
       content: `<p>二月底，当北方还在飘雪的时候，云南的罗平已经是一片金黄。几十万亩油菜花同时开放，把整个山谷染成了金色。</p><p>坐上一辆农用三轮车，在花海里穿行。风吹过来，带着油菜花特有的清香，蜜蜂在耳边嗡嗡作响。</p><h2>金鸡峰丛</h2><p>站在山顶往下看，油菜花田和喀斯特地貌的小山丘交织在一起，像一幅立体的油画。</p>`,
       season: "spring",
@@ -541,7 +541,7 @@ Object.assign(DB, {
     {
       id: 106,
       title: "夏日海岛：青岛的海与啤酒",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_9f9c1dd81fc4d0c3.jpg",
+      cover: "assets/images/img_9f9c1dd81fc4d0c3.webp",
       excerpt: "八月的青岛，海风里都带着啤酒的香气。八大关的德式建筑在梧桐树下若隐若现，崂山的泉水清凉甘甜。",
       content: `<p>八月初的青岛，白天虽然晒，但海风一吹就凉快了。傍晚去栈桥走走，吹着海风看日落，再去啤酒屋喝一杯刚酿好的原浆。</p><h2>八大关</h2><p>八大关的德式建筑藏在高大的梧桐树下，每一栋都有故事。最值得一看的是花石楼，站在楼上可以看到整个海岸线。</p><h2>崂山</h2><p>周末去了崂山。山里的泉水清凉甘甜，比瓶装水还好喝。爬到明霞洞，俯瞰山下的大海，蓝得发绿。</p>`,
       season: "summer",
@@ -557,7 +557,7 @@ Object.assign(DB, {
     {
       id: 107,
       title: "黄山奇松：云海之中的仙境",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_a6a6103e82bbf4af.jpg",
+      cover: "assets/images/img_a6a6103e82bbf4af.webp",
       excerpt: "黄山归来不看岳。奇松、怪石、云海、温泉，春光明媚时的黄山，每一刻都像一幅流动的水墨画。",
       content: `<p>三月底，趁着清明前的空窗期登上黄山。山下已经春暖花开，山上还留着几分冬的寒意。</p><p>坐云谷寺索道上山，穿过一片松林，眼前豁然开朗——西海大峡谷的云海像一片白色的海洋，山峰从云中探出头来，像海中的岛屿。</p><h2>迎客松</h2><p>玉屏楼旁的迎客松已经在这里等了一千多年。它伸出长长的臂膀，像一位好客的主人，迎接每一位远道而来的客人。</p><blockquote>五岳归来不看山，黄山归来不看岳。</blockquote><h2>光明顶的日出</h2><p>住在光明顶的酒店，凌晨四点半就爬起来等日出。风很大，裹着冲锋衣还是冷。当红橙橙的太阳从云海里跳出来的那一刻，一切都值了。</p><h2>山间的杜鹃花</h2><p>下山的时候，路边的杜鹃花开得正好。粉色的、紫色的、白色的，在云雾里格外娇艳。</p>`,
       season: "spring",
@@ -572,7 +572,7 @@ Object.assign(DB, {
     {
       id: 108,
       title: "桂林山水：漓江之上的水墨画",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_8d4c43d32439dee5.jpg",
+      cover: "assets/images/img_8d4c43d32439dee5.webp",
       excerpt: "桂林山水甲天下。坐竹筏游漓江，两岸的喀斯特奇峰倒映在碧绿的江面上，像一幅会动的中国山水画。",
       content: `<p>三月的桂林，烟雨蒙蒙。从杨堤码头坐上竹筏，顺漓江而下，九马画山、黄布倒影、兴坪古镇，一路好山好水。</p><p>漓江的水绿得像翡翠，两岸的山峰奇得像是被神仙用刀削出来的。最经典的黄布倒影，就是二十元人民币背面的图案。</p><h2>遇龙河</h2><p>比漓江更安静的是遇龙河。骑着自行车沿着河岸慢慢走，路过一座座小桥和炊烟袅袅的小村庄。</p><h2>龙脊梯田</h2><p>从桂林市区坐两个半小时的车，就到了龙脊梯田。三月的梯田里灌满了水，在阳光下像一面面闪光的镜子。</p>`,
       season: "spring",
@@ -587,7 +587,7 @@ Object.assign(DB, {
     {
       id: 109,
       title: "九寨沟：人间的瑶池仙境",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_5882651c54f75aad.jpg",
+      cover: "assets/images/img_5882651c54f75aad.webp",
       excerpt: "如果说世界上有仙境，那一定是九寨沟。五彩池、五花海、诺日朗瀑布——每一个画面都让人屏住呼吸。",
       content: `<p>十月中旬的九寨沟，是一年中最美的时刻。湖水呈现出蓝、绿、青、黄、橙等多种颜色，像打翻了上帝的调色盘。</p><h2>五花海</h2><p>五花海是九寨沟的精华。站在观景台上往下看，湖水清澈见底，水下的枯木和藻类清晰可见，五彩斑斓。</p><h2>诺日朗瀑布</h2><p>宽 270 米的诺日朗瀑布，是九寨沟最壮观的瀑布。水流从高处飞泻而下，溅起漫天水雾。</p><h2>长海</h2><p>长海是九寨沟最长最深的湖泊，四周是皑皑雪山和原始森林，湖水蓝得像宝石。</p>`,
       season: "autumn",
@@ -602,7 +602,7 @@ Object.assign(DB, {
     {
       id: 110,
       title: "张家界：三千奇峰拔地而起",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_205d1bc9ccec9ae6.jpg",
+      cover: "assets/images/img_205d1bc9ccec9ae6.webp",
       excerpt: "三千奇峰，八百秀水。张家界的石英砂岩峰林地貌，是《阿凡达》悬浮山的原型，站在山顶真的会腿软。",
       content: `<p>八月的张家界，山还是绿的，云海不时在山峰间涌动。袁家界的迷魂台、天子山的御笔峰、金鞭溪的潺潺流水，每一处都震撼人心。</p><h2>袁家界</h2><p>最期待的就是哈利路亚山——电影《阿凡达》里悬浮山的原型。当那根三百米高的石柱出现在眼前时，所有人都只会说一句话：哇！</p><h2>天门山</h2><p>天门山的九十九道弯盘山公路，是中国最险的公路之一。坐索道上山，再走玻璃栈道，全程心跳加速。</p><h2>雨后的张家界</h2><p>雨后初晴的张家界，云海在山峰间翻涌，真的像到了仙境。</p>`,
       season: "summer",
@@ -617,7 +617,7 @@ Object.assign(DB, {
     {
       id: 111,
       title: "大理洱海：风花雪月的浪漫",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_5c1fb069a1ba7775.jpg",
+      cover: "assets/images/img_5c1fb069a1ba7775.webp",
       excerpt: "下关风、上关花、苍山雪、洱海月。在大理，时间是慢的。租一辆自行车，沿着洱海边慢慢晃，风会告诉你这里有多好。",
       content: `<p>七月的大理，阳光灿烂，洱海蓝得发光。从古城租了一辆山地车，沿着环海西路出发。</p><h2>环海西路</h2><p>环海西路是大理最经典的骑行路线。一边是清澈的洱海，一边是白族特色的民居。路过喜洲古镇时，忍不住停下来吃了一块现烤的喜洲粑粑。</p><h2>双廊古镇</h2><p>双廊是洱海边的网红小镇，各种风格的民宿开满了海边。找一家咖啡馆坐坐，望着洱海发呆。</p><h2>苍山</h2><p>坐感通索道上苍山，山顶还有积雪！从苍山上俯瞰洱海，蓝得像一块巨大的蓝宝石。</p>`,
       season: "summer",
@@ -632,7 +632,7 @@ Object.assign(DB, {
     {
       id: 112,
       title: "稻城亚丁：最后的香格里拉",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_a8a12f0e71b1eb8c.jpg",
+      cover: "assets/images/img_a8a12f0e71b1eb8c.webp",
       excerpt: "从你的全世界路过。稻城亚丁，这个地球上最后一片净土，雪山、湖泊、森林、草甸，一切都是最纯粹的颜色。",
       content: `<p>十月的稻城亚丁，秋意正浓。从香格里拉镇出发，坐景区大巴进入亚丁村，沿途的景色已经美得让人尖叫。</p><h2>三神山</h2><p>仙乃日、央迈勇、夏诺多吉，三座神山呈品字形排列，山顶终年积雪，在阳光下闪着金光。</p><h2>五色海</h2><p>徒步 4 小时到达五色海，海拔 4700 米。高反让我每走一步都喘，但看到五色海的那一刻，眼泪差点掉下来——这是上帝打翻的颜料盘吧。</p><h2>牛奶海</h2><p>牛奶海像一块蓝绿色的宝石，镶嵌在雪山之间。旁边的央迈勇神山倒映在水中，像一幅画。</p>`,
       season: "autumn",
@@ -647,7 +647,7 @@ Object.assign(DB, {
     {
       id: 113,
       title: "哈尔滨冰雪大世界：冬日的童话",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_819dbd112d2e2a6b.jpg",
+      cover: "assets/images/img_819dbd112d2e2a6b.webp",
       excerpt: "零下三十度的哈尔滨，却有全世界最温暖的冬天。冰雪大世界里的冰雕在彩灯下闪闪发光，像走进了童话世界。",
       content: `<p>一月的哈尔滨，冷得呼出的气都能变成雾。但当我走进冰雪大世界的那一刻，还是被震撼到了——几百座冰雕在彩灯下熠熠生辉。</p><h2>主冰雕</h2><p>主冰雕用了上万吨的东北大冰块，雕刻成一座座城堡和宫殿。站在下面，真的像童话里的冰雪王国。</p><h2>松花江</h2><p>松花江上已经结了厚厚的冰，有人在上面滑冰、坐冰滑梯、玩冰爬犁。零下三十度的天气里，玩得满头大汗。</p><h2>中央大街</h2><p>中央大街上的欧式建筑挂满了冰雕和彩灯，买一根马迭尔冰棍，在雪地里边走边吃，这才是冬天该有的样子。</p>`,
       season: "winter",
@@ -662,7 +662,7 @@ Object.assign(DB, {
     {
       id: 114,
       title: "长白山天池：冰封的蓝宝石",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_5d06378c939ba99e.jpg",
+      cover: "assets/images/img_5d06378c939ba99e.webp",
       excerpt: "冬天的长白山天池，完全封冻了。站在火山口边缘往下看，整个湖面变成了一块巨大的蓝冰，像上帝的蓝宝石。",
       content: `<p>一月底，顶着零下三十度的严寒登上长白山。坐越野车上天池的山路像在冰面上漂移，每一个弯道都让人捏一把汗。</p><h2>天池</h2><p>终于爬到天池边，我惊呆了——整个湖面都冻住了！蓝冰在阳光下闪着幽蓝色的光，周围是一圈白皑皑的雪山，壮观得无法形容。</p><h2>温泉</h2><p>天池边有几个天然温泉，零下三十度的天气里冒着热气。把冻红的手伸进去，瞬间舒服了。</p><h2>魔界风景区</h2><p>长白山脚下的魔界风景区，冬天的清晨，河水冒着热气，两岸的树木挂满了雾凇，真的像魔界一样。</p>`,
       season: "winter",
@@ -677,7 +677,7 @@ Object.assign(DB, {
     {
       id: 115,
       title: "武夷山：丹山碧水甲东南",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_4df74cb9fda1c9a6.jpg",
+      cover: "assets/images/img_4df74cb9fda1c9a6.webp",
       excerpt: "武夷山的丹霞地貌独步天下。三十六峰、七十二洞、九九曲溪，坐竹筏在九曲溪上漂一天，看山看水看茶园。",
       content: `<p>四月的武夷山，正是采茶季。漫山遍野的茶树刚冒出新芽，空气里都是淡淡的茶香。</p><h2>九曲溪竹筏</h2><p>九曲溪是武夷山的灵魂。坐竹筏从星村码头顺流而下，九公里长的溪流绕着三十六峰，每一弯都有不同的风景。</p><h2>天游峰</h2><p>天游峰是武夷山的制高点。爬上去俯瞰，九曲溪像一条碧绿的玉带在峰林间蜿蜒。</p><h2>大红袍茶园</h2><p>母树大红袍长在悬崖边上，已经有三百多年历史。采茶季来到武夷，一定要喝一杯正宗的大红袍。</p>`,
       season: "spring",
@@ -692,7 +692,7 @@ Object.assign(DB, {
     {
       id: 116,
       title: "香格里拉：消失的地平线",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_fb5fa475788da697.jpg",
+      cover: "assets/images/img_fb5fa475788da697.webp",
       excerpt: "《消失的地平线》里描述的世外桃源。松赞林寺的金顶在阳光下闪闪发光，普达措的草甸上开满了野花，纳帕海的湖水蓝得像梦。",
       content: `<p>九月的香格里拉，草甸已经开始变黄，但普达措国家公园里的野花还在怒放。</p><h2>松赞林寺</h2><p>松赞林寺是云南最大的藏传佛教寺院，有"小布达拉宫"之称。金顶在阳光下闪着光，转经筒在风中缓缓转动。</p><h2>普达措国家公园</h2><p>普达措海拔 3700 米，是世界自然遗产。属都湖、碧塔海、弥里塘亚高山牧场，每一帧都是大片。</p><h2>独克宗古城</h2><p>独克宗古城保留着茶马古道的原貌，晚上去大转经筒转三圈，感受一下藏地的虔诚。</p>`,
       season: "autumn",
@@ -708,7 +708,7 @@ Object.assign(DB, {
     {
       id: 117,
       title: "故宫六百年：紫禁城的雪与光",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_efeeaa9cb2f5ce77.jpg",
+      cover: "assets/images/img_efeeaa9cb2f5ce77.webp",
       excerpt: "六百年的紫禁城，一场雪就变回了北平。红墙白雪、黄瓦红灯，每一张照片都是刷屏级的大片。",
       content: `<p>一月的北京终于下了一场像样的雪。凌晨五点半起床，六点多赶到午门，已经有摄影师在等了。</p><h2>雪后的故宫</h2><p>雪把红墙衬得更红，把黄瓦盖成了白色。角楼在雪地里格外好看，护城河结了冰，映着对面的白塔。</p><h2>珍宝馆</h2><p>珍宝馆里的展品让人眼花缭乱——金质的编钟、翡翠的白菜、田黄的印章，每一件都是国宝。</p><blockquote>一座紫禁城，半部中国史。</blockquote><h2>夜游故宫</h2><p>故宫博物院偶尔会开夜游专场，灯光打在古建筑上，美轮美奂。可惜一票难求，得靠秒杀。</p>`,
       season: "winter",
@@ -723,7 +723,7 @@ Object.assign(DB, {
     {
       id: 118,
       title: "万里长城：不到长城非好汉",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_3024452a3e0065e2.jpg",
+      cover: "assets/images/img_3024452a3e0065e2.webp",
       excerpt: "不到长城非好汉。慕田峪的秋色最美，八达岭最经典，箭扣最险峻——三段长城三种味道。",
       content: `<p>十月底的慕田峪，层林尽染。长城顺着山脊蜿蜒，消失在远方的云雾里，真的像一条金色的巨龙。</p><h2>慕田峪</h2><p>慕田峪长城是最适合普通游客的——缆车直达中间，往上爬有好汉坡，往下走可以坐滑道。</p><h2>箭扣长城</h2><p>箭扣长城是摄影师的最爱。它未经修缮，保持着原汁原味的沧桑感。但爬起来真的很险，有几处要手脚并用。</p><h2>八达岭</h2><p>八达岭最经典，也是人最多的。如果只去过一次长城，那一定是八达岭。</p>`,
       season: "autumn",
@@ -738,7 +738,7 @@ Object.assign(DB, {
     {
       id: 119,
       title: "西安兵马俑：世界第八大奇迹",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_fdda572c46953364.jpg",
+      cover: "assets/images/img_fdda572c46953364.webp",
       excerpt: "地下两千两百年。当考古工作者把最后一尊兵马俑从黄土里挖出来时，整个世界都屏住了呼吸。",
       content: `<p>三月的西安，春暖花开。兵马俑景区人山人海，但当我挤到一号坑前的那一刻，所有人都安静了——眼前是上千尊兵马俑，整齐列阵，气势如虹。</p><h2>一号坑</h2><p>一号坑是最大的，有六千多尊兵马俑。他们的脸每一张都不一样，考古学家说他们是照着真实的士兵做的。</p><h2>秦始皇陵</h2><p>兵马俑只是秦始皇陵的冰山一角。整个皇陵占地 56 平方公里，据探测里面还有江河湖海，以水银为水。</p><h2>大唐不夜城</h2><p>晚上去大唐不夜城，穿着汉服的小姐姐随处可见。不倒翁、灯光秀、美食街，一直热闹到半夜。</p>`,
       season: "spring",
@@ -753,7 +753,7 @@ Object.assign(DB, {
     {
       id: 120,
       title: "重庆洪崖洞：千与千寻的现实版",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/hongyadong.jpg",
+      cover: "assets/images/hongyadong.webp",
       excerpt: "宫崎骏《千与千寻》里的汤屋，在重庆有了现实版。晚上开灯的洪崖洞，就是二次元走进了三次元。",
       content: `<p>晚上八点，洪崖洞的灯突然全亮了。那一刻我真的以为自己走进了《千与千寻》的世界——吊脚楼层层叠叠，红灯笼挂满每一层，远处的长江和千厮门大桥流光溢彩。</p><h2>李子坝轻轨</h2><p>来重庆必看的景观——轻轨穿楼而过！李子坝站的二楼是站台，八楼是住户，轻轨每天从中间穿过 140 次。</p><h2>解放碑 & 鹅岭</h2><p>解放碑是重庆的中心，鹅岭是俯瞰重庆夜景的最佳地点。</p><h2>重庆火锅</h2><p>来了重庆不吃火锅，等于白来。推荐去社区里的老火锅，味道最正宗。</p>`,
       season: "autumn",
@@ -768,7 +768,7 @@ Object.assign(DB, {
     {
       id: 121,
       title: "成都大熊猫基地：萌宠暴击",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_6eaab5eb93cf71e4.jpg",
+      cover: "assets/images/img_6eaab5eb93cf71e4.webp",
       excerpt: "大熊猫是中国的顶流明星。在成都熊猫基地，你可以近距离看到它们吃竹子、打滚、打架、卖萌，心都要化了。",
       content: `<p>早上七点半就赶到熊猫基地，一进门就看到几只大熊猫在竹林里啃竹子。圆滚滚的身体，黑溜溜的眼圈，怎么看都看不够。</p><h2>幼年大熊猫别墅</h2><p>最萌的是幼年大熊猫！它们在别墅里爬梯子、打滑梯、互相扑倒，像一群幼儿园的小朋友。</p><h2>四川美食</h2><p>看完熊猫去市区吃火锅、串串香、担担面、钟水饺……成都真的是美食天堂。</p><h2>宽窄巷子 & 锦里</h2><p>这两个地方人很多很商业化，但体验一下老成都的氛围还是值得的。</p>`,
       season: "spring",
@@ -783,7 +783,7 @@ Object.assign(DB, {
     {
       id: 122,
       title: "厦门鼓浪屿：海上花园",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_28d0cb204ee54b06.jpg",
+      cover: "assets/images/img_28d0cb204ee54b06.webp",
       excerpt: "厦门鼓浪屿，一座没有汽车的小岛。一百多年的老别墅、到处都是的钢琴声、海边的落日，美得像一幅油画。",
       content: `<p>四月的厦门，气温刚刚好。从东渡邮轮码头坐二十分钟船，就到了鼓浪屿。</p><h2>日光岩</h2><p>爬上日光岩，整个厦门湾尽收眼底。红瓦绿树、碧海蓝天，拍照绝佳。</p><h2>菽庄花园</h2><p>菽庄花园是鼓浪屿最漂亮的私人花园，依海而建，亭台楼阁与大海相映成趣。里面还有一个钢琴博物馆。</p><h2>环岛路骑行</h2><p>回到厦门岛，租一辆自行车在环岛路上慢慢骑。海风拂面，椰影婆娑。</p>`,
       season: "spring",
@@ -798,7 +798,7 @@ Object.assign(DB, {
     {
       id: 123,
       title: "三亚蜈支洲岛：中国的马尔代夫",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_6443bab9d5a4d104.jpg",
+      cover: "assets/images/img_6443bab9d5a4d104.webp",
       excerpt: "蜈支洲岛的海水蓝得发绿，能见度极高。浮潜能看到五彩的珊瑚和热带鱼，潜水能看见海龟和沉船。",
       content: `<p>一月的三亚，还是 28 度。从后海码头坐二十分钟快艇，就到了蜈支洲岛。</p><h2>潜水</h2><p>蜈支洲岛是中国最好的潜水地之一。水肺潜下水 10 米，能看到五彩的珊瑚礁、成群的热带鱼，还有一只慢悠悠的海龟。</p><h2>环岛游</h2><p>坐电瓶车环岛一周，情人桥、观日岩、妈祖庙，每一个点都值得停一停。</p><h2>亚龙湾</h2><p>回到三亚岛，亚龙湾的沙滩又白又细，海水清澈见底。比基尼小姐姐们在海滩上晒太阳。</p>`,
       season: "winter",
@@ -813,7 +813,7 @@ Object.assign(DB, {
     {
       id: 124,
       title: "湖南凤凰古城：中国最美小城",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_15cd325e422dff2d.jpg",
+      cover: "assets/images/img_15cd325e422dff2d.webp",
       excerpt: "沈从文笔下的边城。沱江边的吊脚楼、夜晚的红灯笼、穿着苗族服饰的阿妹——凤凰是最温柔的中国小城。",
       content: `<p>十一月的凤凰，气温舒适。傍晚时分，沱江边的灯笼一盏盏亮起来，倒映在水中，像一条流动的星河。</p><h2>沱江</h2><p>坐一叶小舟在沱江上漂，船夫一边划桨一边唱山歌。两岸的吊脚楼已经有几百年历史了。</p><h2>老街</h2><p>老街不大，石板路磨得发亮。有卖苗族银饰的、有卖姜糖的、有背着篓子卖橘子的苗族阿婆。</p><h2>周边</h2><p>可以加上张家界一起玩——从凤凰坐汽车四个半小时就到。</p>`,
       season: "autumn",
@@ -828,7 +828,7 @@ Object.assign(DB, {
     {
       id: 125,
       title: "贵州黄果树瀑布：亚洲第一瀑",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_17872e79b6e89620.jpg",
+      cover: "assets/images/img_17872e79b6e89620.webp",
       excerpt: "黄果树瀑布高 77.8 米，宽 101 米，是亚洲最大的瀑布。丰水期的水流量巨大，站在瀑布背后，水声震耳欲聋。",
       content: `<p>七月是黄果树的丰水期。远远就能听到水声，走近一看，一条巨大的白练从山顶砸下来，激起漫天水雾。</p><h2>水帘洞</h2><p>最经典的是水帘洞！它就在瀑布的背后，你可以穿过瀑布到洞那边去看彩虹。但丰水期瀑布太大，洞里全是水，雨衣也挡不住。</p><h2>荔波小七孔</h2><p>离黄果树三个小时车程的荔波小七孔，是地球腰带上的绿宝石。水绿得像翡翠，树密得像原始森林。</p>`,
       season: "summer",
@@ -843,7 +843,7 @@ Object.assign(DB, {
     {
       id: 126,
       title: "新疆赛里木湖：大西洋最后一滴眼泪",
-      cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_febdcb7db3e9f3a5.jpg",
+      cover: "assets/images/img_febdcb7db3e9f3a5.webp",
       excerpt: "赛里木湖的蓝，是地球上最纯净的蓝。它是大西洋暖湿气流最后眷顾的地方，所以被称为大西洋最后一滴眼泪。",
       content: `<p>六月的赛里木湖，美得让人窒息。天空是蓝的，湖水是蓝的，远处的雪山是白的，湖边的草原上开满了黄色的野花。</p><h2>环湖</h2><p>租一辆车环湖一周，90 公里的公路，一边是湖一边是山。每一个弯都是新的风景，每一个停车点都能拍出大片。</p><h2>果子沟大桥</h2><p>从赛里木湖到伊犁，必须经过果子沟大桥。它建在深谷之上，全长 700 多米，是中国最险峻的大桥之一。</p><h2>那拉提</h2><p>顺路去了那拉提空中草原。雪山上流下来的溪水灌溉着草原，牛羊成群，哈萨克族的毡房冒着炊烟。</p>`,
       season: "summer",
@@ -903,64 +903,64 @@ Object.assign(DB, {
 
   // 季节主题路线专题
   travelTopics: [
-    { id: 201, title: "🌸 春日赏花/名山路线", desc: "从黄山云海到桂林山水，从武夷丹霞到婺源花海，春天的中国处处是仙境", cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_db958f96e53b1500.jpg", season: "spring", postIds: [101, 105, 107, 108, 115], order: 1 },
-    { id: 202, title: "🌊 夏日避暑/山水路线", desc: "张家界奇峰、大理洱海、莫干山竹海——选一处清凉地，躲进山水里", cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_7a8070e71b7fc9a7.jpg", season: "summer", postIds: [102, 106, 110, 111], order: 2 },
-    { id: 203, title: "🍁 秋日摄影/仙境路线", desc: "九寨沟五彩湖、稻城亚丁、香格里拉——秋天是中国最美的季节", cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_d893153c11c21cb4.jpg", season: "autumn", postIds: [103, 109, 112, 116], order: 3 },
-    { id: 204, title: "❄️ 冬日冰雪/温泉路线", desc: "哈尔滨冰雪大世界、长白山天池、箱根温泉——冬天也有极致浪漫", cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_660650d0aa2aca97.jpg", season: "winter", postIds: [104, 113, 114], order: 4 },
-    { id: 205, title: "🏔️ 中国十大名山专题", desc: "黄山、武夷山、张家界……中国名山何止十座，每一座都值得敬畏", cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_4176784fe732323d.jpg", season: "spring", postIds: [107, 110, 115, 114], order: 5 },
-    { id: 206, title: "🌏 大西北/高原专题", desc: "九寨沟、稻城亚丁、香格里拉——祖国西部的风景，是地球上最纯粹的颜色", cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_8b218a45686cf7c9.jpg", season: "autumn", postIds: [109, 112, 116], order: 6 },
-    { id: 207, title: "❄️ 东北冰雪专题", desc: "哈尔滨冰雪大世界、长白山魔界——东北的冬天，是银色的童话世界", cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_baa638451ffa8391.jpg", season: "winter", postIds: [113, 114], order: 7 },
-    { id: 208, title: "🏛️ 网红打卡圣地专题", desc: "故宫、兵马俑、洪崖洞、大熊猫基地——全网刷屏的网红景点一次集齐", cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_ca3371f839401bdb.jpg", season: "spring", postIds: [117, 118, 119, 120, 121, 122, 124], order: 8 }
+    { id: 201, title: "🌸 春日赏花/名山路线", desc: "从黄山云海到桂林山水，从武夷丹霞到婺源花海，春天的中国处处是仙境", cover: "assets/images/img_db958f96e53b1500.webp", season: "spring", postIds: [101, 105, 107, 108, 115], order: 1 },
+    { id: 202, title: "🌊 夏日避暑/山水路线", desc: "张家界奇峰、大理洱海、莫干山竹海——选一处清凉地，躲进山水里", cover: "assets/images/img_7a8070e71b7fc9a7.webp", season: "summer", postIds: [102, 106, 110, 111], order: 2 },
+    { id: 203, title: "🍁 秋日摄影/仙境路线", desc: "九寨沟五彩湖、稻城亚丁、香格里拉——秋天是中国最美的季节", cover: "assets/images/img_d893153c11c21cb4.webp", season: "autumn", postIds: [103, 109, 112, 116], order: 3 },
+    { id: 204, title: "❄️ 冬日冰雪/温泉路线", desc: "哈尔滨冰雪大世界、长白山天池、箱根温泉——冬天也有极致浪漫", cover: "assets/images/img_660650d0aa2aca97.webp", season: "winter", postIds: [104, 113, 114], order: 4 },
+    { id: 205, title: "🏔️ 中国十大名山专题", desc: "黄山、武夷山、张家界……中国名山何止十座，每一座都值得敬畏", cover: "assets/images/img_4176784fe732323d.webp", season: "spring", postIds: [107, 110, 115, 114], order: 5 },
+    { id: 206, title: "🌏 大西北/高原专题", desc: "九寨沟、稻城亚丁、香格里拉——祖国西部的风景，是地球上最纯粹的颜色", cover: "assets/images/img_8b218a45686cf7c9.webp", season: "autumn", postIds: [109, 112, 116], order: 6 },
+    { id: 207, title: "❄️ 东北冰雪专题", desc: "哈尔滨冰雪大世界、长白山魔界——东北的冬天，是银色的童话世界", cover: "assets/images/img_baa638451ffa8391.webp", season: "winter", postIds: [113, 114], order: 7 },
+    { id: 208, title: "🏛️ 网红打卡圣地专题", desc: "故宫、兵马俑、洪崖洞、大熊猫基地——全网刷屏的网红景点一次集齐", cover: "assets/images/img_ca3371f839401bdb.webp", season: "spring", postIds: [117, 118, 119, 120, 121, 122, 124], order: 8 }
   ],
 
   // 季节相册墙（旅游相关）
   travelGallery: [
-    { id: 501, title: "雨中的拙政园", season: "spring", postId: 101, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_014d0697e5e05ff0.jpg" },
-    { id: 502, title: "西湖的晨雾", season: "spring", postId: 101, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_fd3fcdfc5b18165a.jpg" },
-    { id: 503, title: "竹林小径", season: "summer", postId: 102, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_900ab14a279253d2.jpg" },
-    { id: 504, title: "千岛湖日落", season: "summer", postId: 102, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_be1891d289ff07c6.jpg" },
-    { id: 505, title: "东福寺红叶", season: "autumn", postId: 103, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_60d2c8ab8f238a2d.jpg" },
-    { id: 506, title: "嵐山竹林", season: "autumn", postId: 103, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_e837962affda95fe.jpg" },
-    { id: 507, title: "雪中温泉", season: "winter", postId: 104, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_fb94faf2d2a45dd9.jpg" },
-    { id: 508, title: "罗平油菜花", season: "spring", postId: 105, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_df5ed4f01d5fcf41.jpg" },
-    { id: 509, title: "八大关梧桐", season: "summer", postId: 106, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_51e38075c292c4ef.jpg" },
-    { id: 510, title: "栈桥日落", season: "summer", postId: 106, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_db7f3afe9dda04b8.jpg" },
+    { id: 501, title: "雨中的拙政园", season: "spring", postId: 101, cover: "assets/images/img_014d0697e5e05ff0.webp" },
+    { id: 502, title: "西湖的晨雾", season: "spring", postId: 101, cover: "assets/images/img_fd3fcdfc5b18165a.webp" },
+    { id: 503, title: "竹林小径", season: "summer", postId: 102, cover: "assets/images/img_900ab14a279253d2.webp" },
+    { id: 504, title: "千岛湖日落", season: "summer", postId: 102, cover: "assets/images/img_be1891d289ff07c6.webp" },
+    { id: 505, title: "东福寺红叶", season: "autumn", postId: 103, cover: "assets/images/img_60d2c8ab8f238a2d.webp" },
+    { id: 506, title: "嵐山竹林", season: "autumn", postId: 103, cover: "assets/images/img_e837962affda95fe.webp" },
+    { id: 507, title: "雪中温泉", season: "winter", postId: 104, cover: "assets/images/img_fb94faf2d2a45dd9.webp" },
+    { id: 508, title: "罗平油菜花", season: "spring", postId: 105, cover: "assets/images/img_df5ed4f01d5fcf41.webp" },
+    { id: 509, title: "八大关梧桐", season: "summer", postId: 106, cover: "assets/images/img_51e38075c292c4ef.webp" },
+    { id: 510, title: "栈桥日落", season: "summer", postId: 106, cover: "assets/images/img_db7f3afe9dda04b8.webp" },
     // ============ 新增：中国大好河山相册 ============
-    { id: 511, title: "黄山云海", season: "spring", postId: 107, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_a03ab09a43696d6e.jpg" },
-    { id: 512, title: "黄山迎客松", season: "spring", postId: 107, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_8e11124f14eeb6fb.jpg" },
-    { id: 513, title: "桂林漓江", season: "spring", postId: 108, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_1de6544db1a706e7.jpg" },
-    { id: 514, title: "龙脊梯田", season: "spring", postId: 108, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_468716f8edd4f5a3.jpg" },
-    { id: 515, title: "九寨沟五花海", season: "autumn", postId: 109, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_848c7fa94b74a15b.jpg" },
-    { id: 516, title: "九寨沟五彩池", season: "autumn", postId: 109, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_0a1790e85894c79e.jpg" },
-    { id: 517, title: "张家界袁家界", season: "summer", postId: 110, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_1e2697c10b37f51e.jpg" },
-    { id: 518, title: "天门山玻璃栈道", season: "summer", postId: 110, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_f2b2713f075404c2.jpg" },
-    { id: 519, title: "大理洱海环海西路", season: "summer", postId: 111, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_cf55457b7c462de2.jpg" },
-    { id: 520, title: "大理苍山", season: "summer", postId: 111, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_223f99fc7ef81dc0.jpg" },
-    { id: 521, title: "稻城亚丁五色海", season: "autumn", postId: 112, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_e8a97be57abc82f2.jpg" },
-    { id: 522, title: "稻城亚丁牛奶海", season: "autumn", postId: 112, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_da5b6b1cad853c57.jpg" },
-    { id: 523, title: "哈尔滨冰雪大世界", season: "winter", postId: 113, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_06e37ea61f74bb2d.jpg" },
-    { id: 524, title: "哈尔滨中央大街", season: "winter", postId: 113, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_069001b2bdd949d4.jpg" },
-    { id: 525, title: "长白山天池", season: "winter", postId: 114, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_c95e7d42e6346e7f.jpg" },
-    { id: 526, title: "武夷山九曲溪", season: "spring", postId: 115, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_7abecb56fa17a4e2.jpg" },
-    { id: 527, title: "武夷山天游峰", season: "spring", postId: 115, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_8d31ea71d7dfc225.jpg" },
-    { id: 528, title: "香格里拉松赞林寺", season: "autumn", postId: 116, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_95b4083b6662ab43.jpg" },
-    { id: 529, title: "香格里拉普达措", season: "autumn", postId: 116, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_d1c529e8f07d35c5.jpg" },
+    { id: 511, title: "黄山云海", season: "spring", postId: 107, cover: "assets/images/img_a03ab09a43696d6e.webp" },
+    { id: 512, title: "黄山迎客松", season: "spring", postId: 107, cover: "assets/images/img_8e11124f14eeb6fb.webp" },
+    { id: 513, title: "桂林漓江", season: "spring", postId: 108, cover: "assets/images/img_1de6544db1a706e7.webp" },
+    { id: 514, title: "龙脊梯田", season: "spring", postId: 108, cover: "assets/images/img_468716f8edd4f5a3.webp" },
+    { id: 515, title: "九寨沟五花海", season: "autumn", postId: 109, cover: "assets/images/img_848c7fa94b74a15b.webp" },
+    { id: 516, title: "九寨沟五彩池", season: "autumn", postId: 109, cover: "assets/images/img_0a1790e85894c79e.webp" },
+    { id: 517, title: "张家界袁家界", season: "summer", postId: 110, cover: "assets/images/img_1e2697c10b37f51e.webp" },
+    { id: 518, title: "天门山玻璃栈道", season: "summer", postId: 110, cover: "assets/images/img_f2b2713f075404c2.webp" },
+    { id: 519, title: "大理洱海环海西路", season: "summer", postId: 111, cover: "assets/images/img_cf55457b7c462de2.webp" },
+    { id: 520, title: "大理苍山", season: "summer", postId: 111, cover: "assets/images/img_223f99fc7ef81dc0.webp" },
+    { id: 521, title: "稻城亚丁五色海", season: "autumn", postId: 112, cover: "assets/images/img_e8a97be57abc82f2.webp" },
+    { id: 522, title: "稻城亚丁牛奶海", season: "autumn", postId: 112, cover: "assets/images/img_da5b6b1cad853c57.webp" },
+    { id: 523, title: "哈尔滨冰雪大世界", season: "winter", postId: 113, cover: "assets/images/img_06e37ea61f74bb2d.webp" },
+    { id: 524, title: "哈尔滨中央大街", season: "winter", postId: 113, cover: "assets/images/img_069001b2bdd949d4.webp" },
+    { id: 525, title: "长白山天池", season: "winter", postId: 114, cover: "assets/images/img_c95e7d42e6346e7f.webp" },
+    { id: 526, title: "武夷山九曲溪", season: "spring", postId: 115, cover: "assets/images/img_7abecb56fa17a4e2.webp" },
+    { id: 527, title: "武夷山天游峰", season: "spring", postId: 115, cover: "assets/images/img_8d31ea71d7dfc225.webp" },
+    { id: 528, title: "香格里拉松赞林寺", season: "autumn", postId: 116, cover: "assets/images/img_95b4083b6662ab43.webp" },
+    { id: 529, title: "香格里拉普达措", season: "autumn", postId: 116, cover: "assets/images/img_d1c529e8f07d35c5.webp" },
     // 网红景点相册
-    { id: 530, title: "故宫红墙白雪", season: "winter", postId: 117, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_7830ad62d93fecfb.jpg" },
-    { id: 531, title: "故宫角楼", season: "winter", postId: 117, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_2b3c685aa0f0d07a.jpg" },
-    { id: 532, title: "慕田峪长城秋色", season: "autumn", postId: 118, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_7672476c16749208.jpg" },
-    { id: 533, title: "兵马俑一号坑", season: "spring", postId: 119, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_4e09150e07ede3f8.jpg" },
-    { id: 534, title: "西安大唐不夜城", season: "spring", postId: 119, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_def76248c58366cd.jpg" },
-    { id: 535, title: "重庆洪崖洞夜景", season: "autumn", postId: 120, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_99d22af27fae561c.jpg" },
-    { id: 536, title: "李子坝轻轨穿楼", season: "autumn", postId: 120, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_92852556c2b7ee76.jpg" },
-    { id: 537, title: "成都大熊猫卖萌", season: "spring", postId: 121, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_a121385bbecd4f34.jpg" },
-    { id: 538, title: "厦门鼓浪屿日光岩", season: "spring", postId: 122, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_2e93d301279f0a25.jpg" },
-    { id: 539, title: "三亚蜈支洲岛潜水", season: "winter", postId: 123, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_26d6d20882d47554.jpg" },
-    { id: 540, title: "凤凰古城沱江夜景", season: "autumn", postId: 124, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_daec37f4ea1c0350.jpg" },
-    { id: 541, title: "黄果树瀑布水帘洞", season: "summer", postId: 125, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_bac9158fc49f18a0.jpg" },
-    { id: 542, title: "荔波小七孔", season: "summer", postId: 125, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_ef5e611f9bf902fd.jpg" },
-    { id: 543, title: "赛里木湖环湖", season: "summer", postId: 126, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_9a7afbaf17ba36ef.jpg" },
-    { id: 544, title: "赛里木湖野花", season: "summer", postId: 126, cover: "https://cdn.jsdelivr.net/gh/HT-PrivateSpace/htblog@main/assets/images/img_3c16b04ece63ef4c.jpg" }
+    { id: 530, title: "故宫红墙白雪", season: "winter", postId: 117, cover: "assets/images/img_7830ad62d93fecfb.webp" },
+    { id: 531, title: "故宫角楼", season: "winter", postId: 117, cover: "assets/images/img_2b3c685aa0f0d07a.webp" },
+    { id: 532, title: "慕田峪长城秋色", season: "autumn", postId: 118, cover: "assets/images/img_7672476c16749208.webp" },
+    { id: 533, title: "兵马俑一号坑", season: "spring", postId: 119, cover: "assets/images/img_4e09150e07ede3f8.webp" },
+    { id: 534, title: "西安大唐不夜城", season: "spring", postId: 119, cover: "assets/images/img_def76248c58366cd.webp" },
+    { id: 535, title: "重庆洪崖洞夜景", season: "autumn", postId: 120, cover: "assets/images/img_99d22af27fae561c.webp" },
+    { id: 536, title: "李子坝轻轨穿楼", season: "autumn", postId: 120, cover: "assets/images/img_92852556c2b7ee76.webp" },
+    { id: 537, title: "成都大熊猫卖萌", season: "spring", postId: 121, cover: "assets/images/img_a121385bbecd4f34.webp" },
+    { id: 538, title: "厦门鼓浪屿日光岩", season: "spring", postId: 122, cover: "assets/images/img_2e93d301279f0a25.webp" },
+    { id: 539, title: "三亚蜈支洲岛潜水", season: "winter", postId: 123, cover: "assets/images/img_26d6d20882d47554.webp" },
+    { id: 540, title: "凤凰古城沱江夜景", season: "autumn", postId: 124, cover: "assets/images/img_daec37f4ea1c0350.webp" },
+    { id: 541, title: "黄果树瀑布水帘洞", season: "summer", postId: 125, cover: "assets/images/img_bac9158fc49f18a0.webp" },
+    { id: 542, title: "荔波小七孔", season: "summer", postId: 125, cover: "assets/images/img_ef5e611f9bf902fd.webp" },
+    { id: 543, title: "赛里木湖环湖", season: "summer", postId: 126, cover: "assets/images/img_9a7afbaf17ba36ef.webp" },
+    { id: 544, title: "赛里木湖野花", season: "summer", postId: 126, cover: "assets/images/img_3c16b04ece63ef4c.webp" }
   ],
 
   // 季节许愿墙留言
@@ -988,7 +988,7 @@ Object.assign(DB, {
     if (!localStorage.getItem("blog_travel_wishes")) {
       localStorage.setItem("blog_travel_wishes", JSON.stringify(this.travelWishes));
     }
-    const TRAVEL_VERSION = "v4_local_images";
+    const TRAVEL_VERSION = "v5_webp_images";
     if (localStorage.getItem("blog_travel_version") !== TRAVEL_VERSION) {
       localStorage.setItem("blog_travel_posts", JSON.stringify(this.travelPosts));
       localStorage.setItem("blog_travel_places", JSON.stringify(this.travelPlaces));
