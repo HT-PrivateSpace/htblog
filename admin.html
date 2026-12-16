@@ -4,21 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>后台管理 · 小满即安</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <!-- REQ-010: 内联初始主题变量防止闪烁 -->
   <script>
     (function() {
       var saved = localStorage.getItem("blog_theme") || "spring";
-      var dark = localStorage.getItem("blog_dark") === "true";
+      var light = localStorage.getItem("blog_light") === "true";
+      var dark = !light;
       document.documentElement.setAttribute("data-theme", saved);
       if (dark) document.documentElement.setAttribute("data-dark", "true");
     })();
   </script>
+  <script src="assets/js/audio-boot.js"></script>
   <link rel="stylesheet" href="assets/css/theme.css">
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/pages.css">
   <link rel="stylesheet" href="assets/css/player.css">
   <link rel="stylesheet" href="assets/css/tech.css">
+  <link rel="stylesheet" href="assets/css/glass.css">
 </head>
 <body data-page="admin">
   <main class="site-main">
@@ -327,10 +333,6 @@
             <input type="text" class="form-input" id="setGithub" value="${App.escapeHtml((s.social && s.social.github) || '')}">
           </div>
           <div class="form-group">
-            <label class="form-label">Twitter / X</label>
-            <input type="text" class="form-input" id="setTwitter" value="${App.escapeHtml((s.social && s.social.twitter) || '')}">
-          </div>
-          <div class="form-group">
             <label class="form-label">留言审核</label>
             <label style="display:flex;align-items:center;gap:8px;font-weight:normal;cursor:pointer">
               <input type="checkbox" id="setReview" ${s.messageReviewEnabled ? 'checked' : ''}>
@@ -350,8 +352,7 @@
             author: document.getElementById("setAuthor").value.trim(),
             email: document.getElementById("setEmail").value.trim(),
             social: {
-              github: document.getElementById("setGithub").value.trim(),
-              twitter: document.getElementById("setTwitter").value.trim()
+              github: document.getElementById("setGithub").value.trim()
             },
             messageReviewEnabled: document.getElementById("setReview").checked
           });

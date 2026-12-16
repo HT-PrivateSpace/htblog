@@ -44,10 +44,14 @@ const App = {
 
   init() {
     this.currentPage = document.body.dataset.page || "home";
+    this.isEmbedded = window.self !== window.top;
+    if (this.isEmbedded) document.documentElement.classList.add("is-embedded");
     this.injectReadingProgress(); // REQ-005: 阅读进度条
     this.injectHeader();
     this.injectFooter();
     this.injectPlayer();
+    this.injectLyricBar();
+    this.injectDashboard();
     this.injectParticles();
     this.highlightNav();
     this.bindMenuToggle();
@@ -56,7 +60,7 @@ const App = {
     this.injectEmotionEntry();
     this.injectHealingCard();
     Theme.init();
-    Player.init();
+    if (typeof Player !== "undefined") Player.init();
     this.applyPersistedSettings();
     this.bindGlobalEvents();
     this.initMicroInteractions();  // REQ-010: 微交互
@@ -64,6 +68,19 @@ const App = {
 
     // ============ 博客转场体验增强 ============
     this.bindNavigationTransition();  // FR-2: 导航拦截 + View Transitions
+    this.bindShellMessages();
+    if (this.isEmbedded) {
+      try {
+        window.parent.postMessage({
+          type: "blog-shell-url",
+          url: location.pathname + location.search + location.hash
+        }, "*");
+        window.parent.postMessage({
+          type: "blog-shell-hide-player",
+          hidden: this.currentPage === "heal-whisper" || this.currentPage === "heal-breath"
+        }, "*");
+      } catch (e) {}
+    }
     this.transition({ immediate: true });  // FR-1 + FR-4: 本次页面淡入 + 引导语
   },
 
@@ -222,43 +239,118 @@ const App = {
 
   // ============ FR-2: 导航拦截 + 遮罩过渡幕 ============
   bindNavigationTransition() {
-    const reduced = document.body.getAttribute("data-motion") === "reduced" ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) return;
-
-    // 原生 View Transitions 支持检测
-    const supportsVT = typeof document.startViewTransition === "function";
-
-    // 拦截所有站内导航链接
+    // 站内导航：顶部文档创建全屏 iframe 承载页面，音频/播放器留在外层不卸载，
+    // 这样切换板块时音乐完全不会中断或卡顿
     document.addEventListener("click", (e) => {
       const a = e.target.closest("a[href]");
       if (!a) return;
+      if (a.target === "_blank" || a.hasAttribute("download")) return;
       const href = a.getAttribute("href");
-      if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") || a.target === "_blank") return;
+      if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:") ||
+          href.startsWith("javascript:") || href.startsWith("tel:")) return;
 
-      // 同页面锚点不拦截
-      if (href === location.pathname.split("/").pop() || href === "./" || href === "../") return;
-
-      e.preventDefault();
-
-      // 如果目标是当前页面，不做转场
-      const targetFile = href.split("/").pop() || "index.html";
+      const targetFile = href.split("?")[0].split("#")[0].split("/").pop() || "index.html";
       const currentFile = location.pathname.split("/").pop() || "index.html";
-      if (targetFile === currentFile) {
-        location.href = href;
+      const sameFile = targetFile === currentFile;
+
+      if (this.isEmbedded) {
+        e.preventDefault();
+        if (sameFile && !href.includes("?")) return;
+        try {
+          const abs = new URL(href, location.href).href;
+          window.parent.postMessage({ type: "blog-shell-nav", url: abs }, "*");
+        } catch (err) {}
         return;
       }
 
-      if (supportsVT) {
-        // 原生 View Transitions
-        document.startViewTransition(() => {
-          location.href = href;
+      e.preventDefault();
+      if (sameFile && !href.includes("?")) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      this.openInShell(href);
+    });
+  },
+
+  openInShell(href) {
+    try {
+      const abs = new URL(href, location.href).href;
+      const existing = document.getElementById("shellFrame");
+      if (!existing || !existing.isConnected) {
+        const frame = document.createElement("iframe");
+        frame.id = "shellFrame";
+        frame.className = "shell-frame";
+        frame.title = "页面内容";
+        frame.addEventListener("load", () => {
+          frame.classList.add("ready");
+          try {
+            const doc = frame.contentDocument;
+            if (doc) {
+              const mirror = () => {
+                const de = document.documentElement;
+                de.setAttribute("data-theme", doc.documentElement.getAttribute("data-theme") || "spring");
+                const dark = doc.documentElement.getAttribute("data-dark");
+                if (dark) de.setAttribute("data-dark", dark); else de.removeAttribute("data-dark");
+              };
+              mirror();
+              new MutationObserver(mirror).observe(doc.documentElement, {
+                attributes: true, attributeFilter: ["data-theme", "data-dark"]
+              });
+            }
+          } catch (err) {}
         });
+        document.body.appendChild(frame);
+        document.body.classList.add("shell-active");
+        history.pushState({ shell: true, url: abs }, "", abs);
+        frame.src = href;
       } else {
-        // 回退：自定义遮罩过渡幕
-        this.playMaskTransition(() => {
-          location.href = href;
-        });
+        history.pushState({ shell: true, url: abs }, "", abs);
+        existing.classList.remove("ready");
+        existing.src = href;
+      }
+      window.scrollTo(0, 0);
+    } catch (e) {
+      location.href = href;
+    }
+  },
+
+  bindShellMessages() {
+    if (this.isEmbedded) return;
+    window.addEventListener("message", (e) => {
+      if (e.origin !== location.origin) return;
+      const d = e.data || {};
+      if (d.type === "blog-shell-nav") {
+        const frame = document.getElementById("shellFrame");
+        if (!frame) return;
+        try {
+          const abs = new URL(d.url, location.href).href;
+          history.pushState({ shell: true, url: abs }, "", abs);
+        } catch (err) {}
+        frame.classList.remove("ready");
+        frame.src = d.url;
+        window.scrollTo(0, 0);
+      } else if (d.type === "blog-shell-url") {
+        if (document.body.classList.contains("shell-active")) {
+          try { history.replaceState({ shell: true, url: d.url }, "", d.url); } catch (err) {}
+        }
+      } else if (d.type === "blog-shell-hide-player") {
+        document.body.classList.toggle("shell-hide-player", !!d.hidden);
+        const mp = document.getElementById("musicPlayer");
+        if (mp) mp.style.visibility = d.hidden ? "hidden" : "";
+      }
+    });
+    window.addEventListener("popstate", () => {
+      const frame = document.getElementById("shellFrame");
+      if (!frame) return;
+      if (history.state && history.state.shell) {
+        const url = history.state.url || location.href;
+        frame.classList.remove("ready");
+        frame.src = url;
+      } else {
+        frame.remove();
+        document.body.classList.remove("shell-active", "shell-hide-player");
+        const mp = document.getElementById("musicPlayer");
+        if (mp) mp.style.visibility = "";
       }
     });
   },
@@ -300,6 +392,7 @@ const App = {
       { page: "travel", href: "travel.html", label: "四季旅行" },
       { page: "heal", href: "heal.html", label: "治愈角落" },
       { page: "album", href: "album.html", label: "时光相册" },
+      { page: "music", href: "music.html", label: "音乐" },
       { page: "message", href: "message.html", label: "留言板" },
       { page: "about", href: "about.html", label: "关于" },
       { page: "admin", href: "admin.html", label: "后台" }
@@ -312,15 +405,19 @@ const App = {
     const header = `
       <header class="site-header">
         <div class="container">
-          <a href="index.html" class="site-logo">
-            <span class="logo-icon">${Theme.themeLabels[this.currentTheme()].icon}</span>
-            <span>${settings.siteName}</span>
+          <a href="index.html" class="site-logo" aria-label="${settings.siteName} 首页">
+            <span class="logo-mark" aria-hidden="true">满</span>
+            <span class="logo-text">
+              <span class="logo-name">${settings.siteName}</span>
+              <span class="logo-sub">Slow Seasons Journal</span>
+            </span>
           </a>
           <nav>
             <ul class="site-nav" id="siteNav">${navHTML}</ul>
           </nav>
           <div class="theme-switcher">${themeSwitcherHTML}</div>
-          <button class="menu-toggle" id="menuToggle" aria-label="菜单">☰</button>
+          <button class="dark-toggle" id="darkToggleHeader" title="切换深色模式" aria-label="切换深色模式">🌙</button>
+          <button class="menu-toggle" id="menuToggle" aria-label="菜单" aria-expanded="false">☰</button>
         </div>
       </header>
     `;
@@ -336,8 +433,8 @@ const App = {
           <div class="footer-text">© ${year} ${settings.siteName} · ${settings.siteDesc}</div>
           <div class="footer-links">
             <a href="${settings.social.github}" target="_blank">GitHub</a>
-            <a href="${settings.social.twitter}" target="_blank">Twitter</a>
-            <a href="${settings.social.rss}">RSS</a>
+            ${settings.social.twitter ? `<a href="${settings.social.twitter}" target="_blank">Twitter</a>` : ""}
+            <a href="${settings.social.rss || "#"}">RSS</a>
           </div>
         </div>
       </footer>
@@ -347,47 +444,142 @@ const App = {
 
   injectPlayer() {
     const playerHTML = `
-      <div class="music-player" id="musicPlayer">
-        <div class="player-inner">
-          <div class="player-track">
-            <div class="player-cover" id="playerCover">🎵</div>
-            <div class="player-track-info">
-              <div class="player-title" id="playerTitle">未播放</div>
-              <div class="player-author" id="playerAuthor">点击下方列表选择</div>
-            </div>
-          </div>
-          <div class="player-controls">
-            <button class="player-btn" id="prevBtn" title="上一首">⏮</button>
-            <button class="player-btn play-btn" id="playBtn" title="播放/暂停">▶</button>
-            <button class="player-btn" id="nextBtn" title="下一首">⏭</button>
-          </div>
-          <div class="player-progress-wrap">
-            <span class="player-time" id="currentTime">0:00</span>
-            <div class="player-progress" id="progressBar">
-              <div class="player-progress-fill" id="progressFill"></div>
-            </div>
-            <span class="player-time" id="duration">0:00</span>
-          </div>
-          <div class="player-volume">
-            <span style="font-size:14px;color:var(--text-muted)">🔊</span>
-            <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="60">
-          </div>
-          <div class="playlist-toggle">
-            <button class="player-btn" id="playlistToggle" title="播放列表">☰</button>
-            <div class="playlist-panel" id="playlistPanel">
-              <div class="playlist-header">
-                <span>播放列表</span>
-                <button class="player-btn btn-sm" id="playlistClose" style="width:24px;height:24px;font-size:14px">×</button>
+      <div class="music-player is-collapsed" id="musicPlayer">
+        <div class="player-shell">
+          <button class="player-fab" id="playerFab" type="button" aria-label="展开音乐播放器" aria-expanded="false" title="展开音乐播放器">
+            <span class="player-fab-cover" id="playerFabCover">🎵</span>
+            <span class="player-fab-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>
+          <div class="player-bar player-window" id="playerBar" role="region" aria-label="音乐播放器">
+            <div class="pw-head">
+              <div class="player-cover-wrap">
+                <img class="player-cover" id="playerCover" alt="" draggable="false">
               </div>
-              <div id="playlistItems"></div>
+              <div class="player-track-info">
+                <div class="player-title" id="playerTitle">未播放</div>
+                <div class="player-sub">
+                  <div class="player-author" id="playerAuthor">点击播放，让心慢下来</div>
+                  <span class="pw-badge">NOW PLAYING</span>
+                </div>
+              </div>
+              <div class="pw-head-actions">
+                <div class="playlist-toggle">
+                  <button class="player-btn player-mini-btn" id="playlistToggle" type="button" title="播放列表" aria-label="播放列表">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" class="stroke"><path d="M4 6h16M4 10h16M4 14h10M4 18h10"/></svg>
+                  </button>
+                  <div class="playlist-panel" id="playlistPanel">
+                    <div class="playlist-header">
+                      <span>播放列表 · Playlist</span>
+                      <button class="player-btn" id="playlistClose" type="button" aria-label="关闭列表">×</button>
+                    </div>
+                    <div id="playlistItems"></div>
+                  </div>
+                </div>
+                <button class="player-btn player-mini-btn" id="collapseBtn" type="button" title="收起" aria-label="收起播放器">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" class="stroke"><path d="M19 12H5"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <p class="player-lyric-line">
+              <span class="pw-note" aria-hidden="true">♪</span>
+              <span class="player-lyric" id="playerLyric">点击播放，让心慢下来</span>
+            </p>
+
+            <div class="player-progress-wrap">
+              <span class="player-time" id="currentTime">0:00</span>
+              <div class="player-progress" id="progressBar" role="slider" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+                <div class="player-progress-fill" id="progressFill"></div>
+              </div>
+              <span class="player-time" id="duration">0:00</span>
+            </div>
+
+            <div class="pw-controls">
+              <div class="player-controls">
+                <button class="player-btn" id="prevBtn" type="button" title="上一首" aria-label="上一首">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                </button>
+                <button class="player-btn play-btn" id="playBtn" type="button" title="播放" aria-label="播放">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+                <button class="player-btn" id="nextBtn" type="button" title="下一首" aria-label="下一首">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6v12z"/></svg>
+                </button>
+              </div>
+              <div class="pw-controls-right">
+                <button class="player-btn player-mode-btn" id="modeBtn" type="button" title="列表循环" aria-label="播放模式"></button>
+                <div class="player-volume">
+                  <button class="player-btn player-mini-btn" id="muteBtn" type="button" title="静音" aria-label="静音"></button>
+                  <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="60" aria-label="音量">
+                </div>
+              </div>
             </div>
           </div>
-          <button class="player-collapse-btn" id="collapseBtn" title="折叠">▾</button>
         </div>
-        <audio id="audioPlayer" preload="metadata"></audio>
+        <audio id="audioPlayer" preload="auto"></audio>
       </div>
     `;
     document.body.insertAdjacentHTML("beforeend", playerHTML);
+    const placeholder = document.getElementById("audioPlayer");
+    const bootAudio = window.__blogBootAudio;
+    if (placeholder && bootAudio && bootAudio !== placeholder) {
+      placeholder.replaceWith(bootAudio);
+    }
+  },
+
+  injectLyricBar() {
+    if (this.currentPage !== "home") return;
+    const hero = document.querySelector(".home-bento") || document.querySelector(".hero-section");
+    if (!hero) return;
+    const lyricHTML = `
+      <section class="lyric-bar" id="lyricBar" role="button" tabindex="0" aria-label="歌词栏，点击换一句">
+        <div class="lyric-waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="lyric-text"><span id="lyricText"></span><span class="lyric-cursor" aria-hidden="true"></span></p>
+        <div class="lyric-note" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
+        </div>
+      </section>
+    `;
+    hero.insertAdjacentHTML("afterend", lyricHTML);
+  },
+
+  injectDashboard() {
+    if (this.currentPage !== "home") return;
+    const container = document.querySelector(".site-main .container");
+    if (!container) return;
+    container.insertAdjacentHTML("beforeend", `
+      <section class="site-dashboard" aria-label="小站运行状态">
+        <div class="dash-clock">
+          <span class="dash-label">LOCAL TIME</span>
+          <span class="dash-time" id="dashTime">00:00:00</span>
+        </div>
+        <div class="dash-info">
+          <span class="dash-dot" aria-hidden="true"></span>
+          <span>四季小站已陪你看过 <b id="dashDays">0</b> 个日夜</span>
+        </div>
+        <div class="dash-links">
+          <a href="travel.html">四季旅行</a>
+          <a href="album.html">时光相册</a>
+          <a href="music.html">沉浸音乐</a>
+        </div>
+      </section>
+    `);
+    const tick = () => {
+      const now = new Date();
+      const timeEl = document.getElementById("dashTime");
+      const daysEl = document.getElementById("dashDays");
+      if (timeEl) {
+        timeEl.textContent = [now.getHours(), now.getMinutes(), now.getSeconds()]
+          .map((n) => String(n).padStart(2, "0")).join(":");
+      }
+      if (daysEl) {
+        const start = new Date(2026, 0, 1);
+        daysEl.textContent = String(Math.max(0, Math.floor((now - start) / 86400000)));
+      }
+    };
+    tick();
+    clearInterval(this._dashTimer);
+    this._dashTimer = setInterval(tick, 1000);
   },
 
   injectParticles() {
@@ -425,6 +617,7 @@ const App = {
 
   // ============ REQ-001 v2: 增强情绪入口 ============
   injectEmotionEntry() {
+    if (this.isEmbedded) return;
     if (!["home", "about"].includes(this.currentPage)) return;
 
     const entry = document.createElement("div");
@@ -438,10 +631,12 @@ const App = {
     const greeting = greetings[Math.floor(Math.random() * greetings.length)];
 
     entry.innerHTML = `
-      <div class="emotion-entry__greeting">${greeting}</div>
-      <div class="emotion-entry__breath"></div>
-      <div class="emotion-entry__breath-phase" id="breathPhase">吸气…4</div>
-      <div class="emotion-entry__breath-hint">跟我一起深呼吸 ✨（点击或滚动跳过）</div>
+      <div class="emotion-entry__card">
+        <div class="emotion-entry__greeting">${greeting}</div>
+        <div class="emotion-entry__breath"></div>
+        <div class="emotion-entry__breath-phase" id="breathPhase">吸气…4</div>
+        <div class="emotion-entry__breath-hint">跟我一起深呼吸 ✨（点击或滚动跳过）</div>
+      </div>
     `;
     document.body.appendChild(entry);
 
@@ -518,7 +713,8 @@ const App = {
 
     const hero = document.querySelector(".hero-section, .about-hero");
     if (hero) {
-      hero.insertAdjacentElement("afterend", card);
+      const anchor = document.querySelector(".marquee") || hero;
+      anchor.insertAdjacentElement("afterend", card);
     } else {
       const container = document.querySelector(".site-main .container");
       if (container) container.prepend(card);
@@ -540,8 +736,8 @@ const App = {
     // REQ-004: 字体改为 14-20px + 步长 2px 的四档调节
     panel.innerHTML = `
       <div class="settings-row">
-        <span>🌙 护眼模式</span>
-        <button class="settings-btn" id="darkToggle">切换</button>
+        <span>🌙 深色模式</span>
+        <button class="settings-btn" id="darkToggle">已开启</button>
       </div>
       <div class="settings-row">
         <span>🔤 字体大小</span>
@@ -596,18 +792,21 @@ const App = {
     const btn = document.createElement("button");
     btn.className = "tech-toggle";
     btn.id = "techToggle";
-    btn.setAttribute("aria-label", "切换科技装饰");
-    btn.title = "科技装饰";
-    btn.innerHTML = "✨";
+    btn.setAttribute("aria-label", "切换纸张颗粒质感");
+    btn.title = "纸张质感";
+    btn.innerHTML = "✦";
     document.body.appendChild(btn);
   },
 
   applyPersistedSettings() {
-    // 暗色模式
-    const dark = localStorage.getItem("blog_dark");
-    if (dark === "true") {
+    // 深色模式（默认深色，切换后保存为浅色）
+    const isLight = localStorage.getItem("blog_light") === "true";
+    if (!isLight) {
       document.documentElement.setAttribute("data-dark", "true");
       document.body.setAttribute("data-dark", "true");
+    } else {
+      document.documentElement.removeAttribute("data-dark");
+      document.body.removeAttribute("data-dark");
     }
 
     // REQ-004 v2: html 根字号
@@ -625,6 +824,40 @@ const App = {
     if (reducedMotion) {
       document.body.setAttribute("data-motion", "reduced");
     }
+
+    this.updateDarkUI();
+  },
+
+  isDark() {
+    return document.documentElement.getAttribute("data-dark") === "true";
+  },
+
+  setDark(dark) {
+    if (dark) {
+      document.documentElement.setAttribute("data-dark", "true");
+      document.body.setAttribute("data-dark", "true");
+    } else {
+      document.documentElement.removeAttribute("data-dark");
+      document.body.removeAttribute("data-dark");
+    }
+    localStorage.setItem("blog_light", dark ? "false" : "true");
+    localStorage.removeItem("blog_dark");
+    this.updateDarkUI();
+  },
+
+  updateDarkUI() {
+    const dark = this.isDark();
+    const headerBtn = document.getElementById("darkToggleHeader");
+    if (headerBtn) {
+      headerBtn.textContent = dark ? "☀️" : "🌙";
+      headerBtn.title = dark ? "切换到浅色模式" : "切换到深色模式";
+      headerBtn.setAttribute("aria-label", headerBtn.title);
+    }
+    const settingBtn = document.getElementById("darkToggle");
+    if (settingBtn) {
+      settingBtn.textContent = dark ? "已开启" : "切换";
+      settingBtn.classList.toggle("active", dark);
+    }
   },
 
   bindGlobalEvents() {
@@ -637,19 +870,16 @@ const App = {
       }
     });
 
-    // REQ-006: 暗色模式
+    // REQ-006: 暗色模式（设置面板 + 导航栏按钮）
     document.getElementById("darkToggle").addEventListener("click", () => {
-      const isDark = document.documentElement.getAttribute("data-dark") === "true";
-      if (isDark) {
-        document.documentElement.removeAttribute("data-dark");
-        document.body.removeAttribute("data-dark");
-        localStorage.setItem("blog_dark", "false");
-      } else {
-        document.documentElement.setAttribute("data-dark", "true");
-        document.body.setAttribute("data-dark", "true");
-        localStorage.setItem("blog_dark", "true");
-      }
+      this.setDark(!this.isDark());
     });
+    const headerDarkToggle = document.getElementById("darkToggleHeader");
+    if (headerDarkToggle) {
+      headerDarkToggle.addEventListener("click", () => {
+        this.setDark(!this.isDark());
+      });
+    }
 
     // REQ-004 v2: html 根字号调节
     document.querySelectorAll(".font-btn").forEach(btn => {
@@ -711,12 +941,12 @@ const App = {
       if (toggle) {
         const isOff = document.body.classList.toggle("tech-off");
         localStorage.setItem("blog_tech_off", isOff ? "true" : "false");
-        toggle.innerHTML = isOff ? "🌿" : "✨";
+        toggle.innerHTML = isOff ? "◌" : "✦";
       }
     });
     if (document.body.classList.contains("tech-off")) {
       const toggle = document.getElementById("techToggle");
-      if (toggle) toggle.innerHTML = "🌿";
+      if (toggle) toggle.innerHTML = "◌";
     }
 
     // REQ-005: 白噪音
@@ -739,11 +969,11 @@ const App = {
     const resetBtn = document.getElementById("resetSettings");
     if (resetBtn) {
       resetBtn.addEventListener("click", () => {
-        ["blog_dark", "blog_root_font", "blog_tech_off", "blog_theme",
+        ["blog_light", "blog_dark", "blog_root_font", "blog_tech_off", "blog_theme",
          "blog_motion", "blog_auto_season_disabled"].forEach(k => localStorage.removeItem(k));
-        document.documentElement.removeAttribute("data-dark");
+        document.documentElement.setAttribute("data-dark", "true");
         document.documentElement.removeAttribute("data-root-font");
-        document.body.removeAttribute("data-dark");
+        document.body.setAttribute("data-dark", "true");
         document.body.removeAttribute("data-motion");
         document.body.classList.remove("tech-off");
         Theme.apply("spring");
@@ -772,26 +1002,7 @@ const App = {
       setTimeout(() => ripple.remove(), 600);
     });
 
-    // 卡片 3D 倾斜
-    const tiltTargets = document.querySelectorAll(".card, .article-item, .travel-preview-card");
-    tiltTargets.forEach(card => {
-      if (document.body.getAttribute("data-motion") === "reduced") return;
-
-      let rect;
-      card.addEventListener("mouseenter", () => { rect = card.getBoundingClientRect(); });
-      card.addEventListener("mousemove", (e) => {
-        if (!rect) return;
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        const rotateX = ((y / rect.height) - 0.5) * -5;
-        const rotateY = ((x / rect.width) - 0.5) * 5;
-        card.style.transform = `perspective(500px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
-      });
-      card.addEventListener("mouseleave", () => {
-        card.style.transform = "";
-        rect = null;
-      });
-    });
+    // 卡片 3D 倾斜已移除 — 保持编辑部版式的稳定感
   },
 
   // ============ REQ-010: 滚动入场动画 ============
@@ -927,8 +1138,8 @@ const App = {
 // 早期设置应用（避免 FOUC）
 (function earlySettings() {
   try {
-    const dark = localStorage.getItem("blog_dark");
-    if (dark === "true") {
+    const isLight = localStorage.getItem("blog_light") === "true";
+    if (!isLight) {
       document.documentElement.setAttribute("data-dark", "true");
       document.body?.setAttribute("data-dark", "true");
     }

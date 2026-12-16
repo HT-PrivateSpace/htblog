@@ -4,44 +4,61 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>慢呼吸练习 · 治愈角落</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <!-- REQ-010: 内联初始主题变量防止闪烁 -->
   <script>
     (function() {
       var saved = localStorage.getItem("blog_theme") || "spring";
-      var dark = localStorage.getItem("blog_dark") === "true";
+      var light = localStorage.getItem("blog_light") === "true";
+      var dark = !light;
       document.documentElement.setAttribute("data-theme", saved);
       if (dark) document.documentElement.setAttribute("data-dark", "true");
     })();
   </script>
+  <script src="assets/js/audio-boot.js"></script>
   <link rel="stylesheet" href="assets/css/theme.css">
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/pages.css">
   <link rel="stylesheet" href="assets/css/player.css">
   <link rel="stylesheet" href="assets/css/tech.css">
+  <link rel="stylesheet" href="assets/css/glass.css">
   <style>
     .breath-wrap {
-      min-height: 60vh; display: flex; flex-direction: column;
+      min-height: 58vh; display: flex; flex-direction: column;
       align-items: center; justify-content: center; text-align: center;
-      padding: 40px 20px;
+      padding: 30px 20px;
     }
-    .breath-instruction { font-size: 15px; color: var(--text-secondary); margin-bottom: 32px; }
+    .breath-instruction {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--text-muted); margin-bottom: 36px;
+    }
     .breath-circle {
-      width: 220px; height: 220px; border-radius: 50%;
-      background: var(--accent-gradient);
+      width: 210px; height: 210px; border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
       display: flex; align-items: center; justify-content: center;
-      color: #fff; font-size: 22px; font-weight: 700;
-      box-shadow: 0 20px 60px var(--neon-color), inset 0 0 40px rgba(255,255,255,0.2);
-      transition: transform 4s cubic-bezier(0.4, 0, 0.2, 1);
+      color: var(--text-primary); font-family: var(--font-serif);
+      font-size: 20px; font-weight: 500; letter-spacing: 0.06em;
+      box-shadow: 0 24px 60px -40px rgba(0,0,0,0.5), inset 0 0 0 8px var(--accent-soft);
+      transition: transform 4s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.6s ease;
       margin-bottom: 32px;
     }
-    .breath-circle.inhale { transform: scale(1.35); }
-    .breath-circle.hold { transform: scale(1.35); }
-    .breath-circle.exhale { transform: scale(0.85); }
-    .breath-controls { display: flex; gap: 12px; margin-top: 20px; }
-    .breath-session { font-size: 13px; color: var(--text-muted); margin-top: 16px; }
-    .season-breath { font-size: 18px; margin-bottom: 12px; }
-  </style>
+    .breath-circle.inhale { transform: scale(1.32); border-color: var(--accent); }
+    .breath-circle.hold { transform: scale(1.32); border-color: var(--accent-2); }
+    .breath-circle.exhale { transform: scale(0.86); border-color: var(--border-strong); }
+    .breath-controls { display: flex; gap: 10px; margin-top: 20px; }
+    .breath-session {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em;
+      color: var(--text-muted); margin-top: 20px; text-transform: uppercase;
+    }
+    .breath-session span { color: var(--accent); font-weight: 600; }
+    .season-breath {
+      font-family: var(--font-serif); font-size: 17px; margin-bottom: 14px; color: var(--text-secondary);
+    }
+</style>
 </head>
 <body data-page="heal-breath">
   <main class="site-main">
@@ -115,6 +132,7 @@
       timer = setTimeout(runPhase, p.duration);
     }
   </script>
+  <script src="assets/js/player.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
 </html>

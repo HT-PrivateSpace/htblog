@@ -4,21 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>四季旅行 · 小满即安</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <!-- REQ-010: 内联初始主题变量防止闪烁 -->
   <script>
     (function() {
       var saved = localStorage.getItem("blog_theme") || "spring";
-      var dark = localStorage.getItem("blog_dark") === "true";
+      var light = localStorage.getItem("blog_light") === "true";
+      var dark = !light;
       document.documentElement.setAttribute("data-theme", saved);
       if (dark) document.documentElement.setAttribute("data-dark", "true");
     })();
   </script>
+  <script src="assets/js/audio-boot.js"></script>
   <link rel="stylesheet" href="assets/css/theme.css">
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/pages.css">
   <link rel="stylesheet" href="assets/css/player.css">
   <link rel="stylesheet" href="assets/css/tech.css">
+  <link rel="stylesheet" href="assets/css/glass.css">
 </head>
 <body data-page="travel">
   <main class="site-main">
@@ -102,7 +108,7 @@
             <div class="tp-info">
               <h4>${App.escapeHtml(p.title)}</h4>
               <p>${App.escapeHtml(p.excerpt)}</p>
-              <div class="tp-meta">${p.date} · ${p.views} 次阅读</div>
+              <div class="tp-meta">${p.date.replace(/-/g, ".")} · ${p.views} 阅读</div>
             </div>
           </div>
         `).join("") || `<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">🗺️</div><p>这个季节还没有游记，敬请期待</p></div>`;
@@ -134,7 +140,7 @@
             <div class="tp-info">
               <h4>${seasonIcon} ${App.escapeHtml(p.title)}</h4>
               <p>${App.escapeHtml(p.excerpt)}</p>
-              <div class="tp-meta">${p.date} · ${p.views} 次阅读</div>
+              <div class="tp-meta">${p.date.replace(/-/g, ".")} · ${p.views} 阅读</div>
             </div>
           </div>
         `;

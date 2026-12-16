@@ -13,12 +13,12 @@ const Theme = {
     winter: { name: "冬", icon: "❄", emotion: "宁静·内省", next: "spring" }
   },
 
-  // 粒子字符（按主题）
+  // 粒子字符（按主题）— 细尘，不做视觉主角
   particles: {
-    spring: ["🌸", "🌺", "🌷", "🍃"],
-    summer: ["🌊", "☀", "🐚", "💧"],
-    autumn: ["🍂", "🍁", "🍃"],
-    winter: ["❄", "❅", "❆", "✦"]
+    spring: ["✦", "·", "·"],
+    summer: ["◦", "·", "✦"],
+    autumn: ["✦", "·", "◦"],
+    winter: ["❄", "·", "✦"]
   },
 
   current: "spring",
@@ -130,7 +130,7 @@ const Theme = {
     const container = document.querySelector(".season-particles");
     if (!container) return;
     if (this.particleTimer) clearInterval(this.particleTimer);
-    this.particleTimer = setInterval(() => this.spawnParticle(container), 800);
+    this.particleTimer = setInterval(() => this.spawnParticle(container), 1400);
   },
 
   spawnParticle(container) {
@@ -140,11 +140,11 @@ const Theme = {
     el.className = "particle";
     el.textContent = chars[Math.floor(Math.random() * chars.length)];
     el.style.left = Math.random() * 100 + "%";
-    el.style.animationDuration = (6 + Math.random() * 6) + "s";
-    el.style.fontSize = (14 + Math.random() * 10) + "px";
-    el.style.opacity = 0.4 + Math.random() * 0.4;
+    el.style.animationDuration = (9 + Math.random() * 9) + "s";
+    el.style.fontSize = (6 + Math.random() * 6) + "px";
+    el.style.opacity = 0.16 + Math.random() * 0.16;
     container.appendChild(el);
-    setTimeout(() => el.remove(), 13000);
+    setTimeout(() => el.remove(), 19000);
   },
 
   updateParticles() {

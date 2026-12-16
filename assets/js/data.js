@@ -112,7 +112,7 @@ const DB = {
       photos: [
         { id: 301, title: "满地金黄", date: "2025-11-08", desc: "银杏叶铺成的金色地毯。", cover: "assets/images/img_fd45aa74328af2da.jpg" },
         { id: 302, title: "枝头最后一叶", date: "2025-11-12", desc: "枝头上摇摇欲坠的最后一片叶。", cover: "assets/images/img_3d394f3229ba38a8.jpg" },
-        { id: 303, title: "巷口烤果", date: "2025-11-15", desc: "老婆婆的炭炉上，烤着白果。", cover: "assets/images/img_a077d1d5d7a042fb.jpg" }
+        { id: 303, title: "秋日长椅", date: "2025-11-15", desc: "长椅上落满金黄的落叶，像一封没寄出的信。", cover: "assets/images/img_a077d1d5d7a042fb.jpg" }
       ]
     },
     {
@@ -127,17 +127,84 @@ const DB = {
     }
   ],
 
-  // 默认留言数据
-  messages: [
-    { id: 1, name: "晚风", email: "wanfeng@example.com", website: "", content: "读到《春日来信》的那一刻，仿佛闻到了江南的雨气，谢谢你写下这样的文字 🌸", date: "2026-04-02 14:23", status: "approved", reply: "谢谢你让文字有了回响，愿你也有一场温柔的春雨。" },
-    { id: 2, name: "山月", email: "shanyue@example.com", website: "https://shanyue.blog", content: "银杏那篇看哭了，去年陪外婆看的最后一季银杏，今年她不在了。秋天总是让人想起一些人。", date: "2026-11-05 21:18", status: "approved", reply: "抱抱你。叶子落下，是为了让新叶有机会长出，外婆一定也在某处看着你。" },
-    { id: 3, name: "阿木", email: "amu@example.com", website: "", content: "想问问作者用的什么相机？照片太好看了", date: "2026-08-23 09:42", status: "approved", reply: "大部分是手机拍的，关键是看光和构图哦～" },
-    { id: 4, name: "路过", email: "visitor@example.com", website: "", content: "求慢生活那篇的延伸阅读书单！", date: "2026-09-09 18:30", status: "pending", reply: "" }
-  ],
+  // 默认留言数据（不预置虚拟留言）
+  messages: [],
 
-  // 默认音乐数据
+  // 默认音乐数据（第一首为默认播放曲目）
   music: [
-    { id: 1, title: "玻璃", author: "Gareth.T", cover: "🔮", src: "assets/audio/boli.mp3", duration: "3:43" }
+    {
+      id: 2,
+      title: "淡想",
+      author: "周童",
+      cover: "assets/images/album_boli.jpg",
+      src: "assets/audio/danxiang.mp3",
+      duration: "4:04",
+      lyrics: []
+    },
+    {
+      id: 3,
+      title: "同花顺",
+      author: "林倛玉",
+      cover: "assets/images/album_boli.jpg",
+      src: "assets/audio/tonghuashun.mp3",
+      duration: "3:58",
+      lyrics: []
+    },
+    {
+      id: 4,
+      title: "我不难过",
+      author: "孙燕姿",
+      cover: "assets/images/album_boli.jpg",
+      src: "assets/audio/wobunanguo.mp3",
+      duration: "5:20",
+      lyrics: []
+    },
+    {
+      id: 5,
+      title: "你想要的",
+      author: "颜人中",
+      cover: "assets/images/album_boli.jpg",
+      src: "assets/audio/nixiangyaode.mp3",
+      duration: "3:52",
+      lyrics: []
+    },
+    {
+      id: 6,
+      title: "永不失联的爱",
+      author: "Eric周兴哲",
+      cover: "assets/images/album_boli.jpg",
+      src: "assets/audio/yongbushilian.mp3",
+      duration: "4:19",
+      lyrics: []
+    },
+    {
+      id: 7,
+      title: "圣诞结",
+      author: "陈奕迅",
+      cover: "assets/images/album_boli.jpg",
+      src: "assets/audio/shengdanjie.mp3",
+      duration: "4:42",
+      lyrics: []
+    },
+    {
+      id: 1,
+      title: "玻璃",
+      author: "Gareth.T",
+      cover: "assets/images/album_boli.jpg",
+      src: "assets/audio/boli.mp3",
+      duration: "3:05",
+      lyrics: [
+        { t: 0, text: "夜色像玻璃，透明得能看见心事" },
+        { t: 24, text: "风把窗外的灯火吹得很轻" },
+        { t: 50, text: "把想念折成一只纸船" },
+        { t: 76, text: "放进没有名字的海里" },
+        { t: 102, text: "城市很吵，还好耳机里很安静" },
+        { t: 128, text: "每一句没说出口的话" },
+        { t: 154, text: "都在月光里慢慢变透明" },
+        { t: 180, text: "像玻璃一样，干净又小心" },
+        { t: 202, text: "晚安，愿明天是温柔的一天" }
+      ]
+    }
   ],
 
   // 站点设置
@@ -145,10 +212,9 @@ const DB = {
     siteName: "小满即安",
     siteDesc: "旅行の治愈 · 四季里那些温柔的小事",
     author: "HT",
-    email: "linxi@example.com",
+    email: "2028753606@qq.com",
     social: {
-      github: "https://github.com/linxi",
-      twitter: "https://twitter.com/linxi",
+      github: "https://ht-privatespace.github.io/htblog/",
       rss: "#"
     },
     messageReviewEnabled: true
@@ -251,6 +317,12 @@ const DB = {
     if (!localStorage.getItem("blog_messages")) {
       localStorage.setItem("blog_messages", JSON.stringify(this.messages));
     }
+    // 留言数据版本控制：清空旧版内置的虚拟留言
+    const MESSAGES_VERSION = "v2_empty_messages";
+    if (localStorage.getItem("blog_messages_version") !== MESSAGES_VERSION) {
+      localStorage.setItem("blog_messages", JSON.stringify(this.messages));
+      localStorage.setItem("blog_messages_version", MESSAGES_VERSION);
+    }
     if (!localStorage.getItem("blog_music")) {
       localStorage.setItem("blog_music", JSON.stringify(this.music));
     }
@@ -258,13 +330,15 @@ const DB = {
       localStorage.setItem("blog_settings", JSON.stringify(this.settings));
     }
     // 音乐数据版本控制：版本号变化时强制刷新（避免 localStorage 缓存旧音乐）
-    const MUSIC_VERSION = "v5_boli_mp3";
+    const MUSIC_VERSION = "v7_playlist_danxiang_first";
     if (localStorage.getItem("blog_music_version") !== MUSIC_VERSION) {
       localStorage.setItem("blog_music", JSON.stringify(this.music));
       localStorage.setItem("blog_music_version", MUSIC_VERSION);
+      localStorage.setItem("blog_player_index", "0");
+      try { sessionStorage.removeItem("blog_player_resume"); } catch (e) {}
     }
     // 站点设置版本控制：作者名等默认值变化时强制刷新
-    const SETTINGS_VERSION = "v5_site_desc_yudai";
+    const SETTINGS_VERSION = "v6_contact_info";
     if (localStorage.getItem("blog_settings_version") !== SETTINGS_VERSION) {
       localStorage.setItem("blog_settings", JSON.stringify(this.settings));
       localStorage.setItem("blog_settings_version", SETTINGS_VERSION);
@@ -276,7 +350,7 @@ const DB = {
       localStorage.setItem("blog_articles_version", ARTICLES_VERSION);
     }
     // 相册数据版本控制：图片本地化后强制刷新
-    const ALBUMS_VERSION = "v4_local_images";
+    const ALBUMS_VERSION = "v5_real_photos";
     if (localStorage.getItem("blog_albums_version") !== ALBUMS_VERSION) {
       localStorage.setItem("blog_albums", JSON.stringify(this.albums));
       localStorage.setItem("blog_albums_version", ALBUMS_VERSION);

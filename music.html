@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>此刻在听 · 音乐</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <!-- REQ-010: 内联初始主题变量防止闪烁 -->
+  <script>
+    (function() {
+      var saved = localStorage.getItem("blog_theme") || "spring";
+      var light = localStorage.getItem("blog_light") === "true";
+      var dark = !light;
+      document.documentElement.setAttribute("data-theme", saved);
+      if (dark) document.documentElement.setAttribute("data-dark", "true");
+    })();
+  </script>
+  <script src="assets/js/audio-boot.js"></script>
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/player.css">
+  <link rel="stylesheet" href="assets/css/tech.css">
+  <link rel="stylesheet" href="assets/css/glass.css">
+</head>
+<body data-page="music">
+
+  <main class="site-main">
+    <div class="container">
+      <div class="music-page" id="musicPage">
+
+        <header class="mp-head">
+          <span class="mp-eyebrow">MUSIC · 四季歌单</span>
+          <h1 class="page-title">此刻在听</h1>
+          <p class="page-subtitle">戴上耳机，让风替你翻页。唱片、歌词与播放列表，都在这里慢慢转动。</p>
+        </header>
+
+        <section class="mp-hero" aria-label="唱片播放器">
+          <div class="mp-glow" id="mpGlow" aria-hidden="true"></div>
+          <div class="mp-hero-inner">
+            <div class="mp-vinyl" id="mpDisc" aria-hidden="true">
+              <span class="mp-groove g1"></span>
+              <span class="mp-groove g2"></span>
+              <span class="mp-groove g3"></span>
+              <span class="mp-groove g4"></span>
+              <div class="mp-art">
+                <img id="mpCover" src="assets/images/album_boli.jpg" alt="专辑封面" draggable="false">
+              </div>
+              <span class="mp-hole"></span>
+            </div>
+
+            <div class="mp-info">
+              <span class="mp-badge">NOW PLAYING</span>
+              <h2 class="mp-title" id="mpTitle">玻璃</h2>
+              <p class="mp-artist" id="mpArtist">Gareth.T</p>
+
+              <div class="mp-progress-row">
+                <span class="mp-time" id="mpCurrent">0:00</span>
+                <div class="mp-progress">
+                  <div class="mp-progress-fill" id="mpProgressFill"></div>
+                  <input type="range" class="mp-range" id="mpProgress" min="0" max="100" value="0" aria-label="播放进度">
+                </div>
+                <span class="mp-time" id="mpDuration">3:43</span>
+              </div>
+
+              <div class="mp-transport">
+                <button class="mp-btn" id="mpMode" type="button" title="列表循环" aria-label="播放模式"></button>
+                <button class="mp-btn mp-big" id="mpPrev" type="button" title="上一首" aria-label="上一首">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                </button>
+                <button class="mp-play" id="mpPlay" type="button" title="播放" aria-label="播放">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+                <button class="mp-btn mp-big" id="mpNext" type="button" title="下一首" aria-label="下一首">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6v12z"/></svg>
+                </button>
+                <div class="mp-volume">
+                  <button class="mp-btn" id="mpMute" type="button" title="静音" aria-label="静音"></button>
+                  <input type="range" class="mp-volume-slider" id="mpVolume" min="0" max="100" value="60" aria-label="音量">
+                </div>
+              </div>
+
+              <p class="mp-now-lyric" id="mpLyricLine">夜色像玻璃，透明得能看见心事</p>
+            </div>
+          </div>
+        </section>
+
+        <div class="mp-tabs" role="tablist" aria-label="歌词与播放列表">
+          <button class="mp-tab active" data-tab="lyrics" type="button" role="tab" aria-selected="true">歌词</button>
+          <button class="mp-tab" data-tab="playlist" type="button" role="tab" aria-selected="false">播放列表</button>
+        </div>
+
+        <section class="mp-panel" id="mpPanelLyrics" role="tabpanel">
+          <div class="mp-lyrics" id="mpLyrics"></div>
+        </section>
+
+        <section class="mp-panel" id="mpPanelPlaylist" role="tabpanel" hidden>
+          <div class="mp-playlist" id="mpPlaylist"></div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/player.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

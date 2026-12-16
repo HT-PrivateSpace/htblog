@@ -9,17 +9,23 @@
   <script>
     (function() {
       var saved = localStorage.getItem("blog_theme") || "spring";
-      var dark = localStorage.getItem("blog_dark") === "true";
+      var light = localStorage.getItem("blog_light") === "true";
+      var dark = !light;
       document.documentElement.setAttribute("data-theme", saved);
       if (dark) document.documentElement.setAttribute("data-dark", "true");
     })();
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <script src="assets/js/audio-boot.js"></script>
   <link rel="stylesheet" href="assets/css/theme.css">
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/pages.css">
   <link rel="stylesheet" href="assets/css/player.css">
   <link rel="stylesheet" href="assets/css/tech.css">
+  <link rel="stylesheet" href="assets/css/glass.css">
 </head>
 <body data-page="home">
   <main class="site-main">
@@ -27,10 +33,157 @@
 
       <!-- Hero -->
       <section class="hero-section">
-        <h1>小满即安</h1>
-        <p>旅行の治愈，四季里那些温柔的小事</p>
-        <a href="article.html?id=1" class="btn btn-lg">读最新一篇 →</a>
+        <span class="hero-glyph" aria-hidden="true"></span>
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="dot"></span>
+            <span>Vol.04</span>
+            <span class="sep">/</span>
+            <span>四季治愈志</span>
+            <span class="sep">/</span>
+            <span>2026</span>
+          </div>
+          <h1 class="hero-title">小满<span class="hero-amp">·</span><br><em>即安</em></h1>
+          <p class="hero-desc">旅行の治愈，四季里那些温柔的小事。<br>春天看山，夏天看海，秋天看林，冬天看雪。</p>
+          <div class="hero-actions">
+            <a href="article.html?id=1" class="btn btn-lg">读最新一篇 <span class="btn-arrow">→</span></a>
+            <a href="travel.html" class="btn btn-ghost btn-lg">逛逛四季</a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt>Essays</dt><dd id="statArticles">06</dd></div>
+            <div><dt>Albums</dt><dd id="statAlbums">04</dd></div>
+            <div><dt>Journeys</dt><dd id="statTravel">12</dd></div>
+          </dl>
+        </div>
+        <figure class="hero-visual">
+          <div class="hero-photo" id="heroPhoto"></div>
+          <figcaption><span id="heroNo">No.01</span> <span id="heroCaption">江南 · 春日来信</span></figcaption>
+        </figure>
       </section>
+
+      <!-- Bento 行：个人卡片 + 云音乐播放器 -->
+      <section class="home-bento">
+        <article class="profile-card">
+          <div class="profile-main">
+            <div class="profile-avatar">
+              <span class="profile-ring" aria-hidden="true"></span>
+              <span class="profile-mark">满</span>
+            </div>
+            <div class="profile-copy">
+              <div class="profile-hello">Hello, I'm HT</div>
+              <h2 class="profile-name">小满<span>·</span>即安</h2>
+              <p class="profile-bio">旅行の治愈，四季里那些温柔的小事。把每一次出发与停留，都写成给四季的情书。</p>
+            </div>
+          </div>
+          <div class="profile-footer">
+            <div class="profile-stats">
+              <div><b>06</b><span>文章</span></div>
+              <i aria-hidden="true"></i>
+              <div><b>04</b><span>相册</span></div>
+              <i aria-hidden="true"></i>
+              <div><b>26</b><span>游记</span></div>
+              <i aria-hidden="true"></i>
+              <div><b>04</b><span>便签</span></div>
+            </div>
+            <div class="profile-social">
+              <a href="about.html" title="关于小站" aria-label="关于小站">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>
+              </a>
+              <a href="travel.html" title="四季旅行" aria-label="四季旅行">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+              </a>
+              <a href="music.html" title="沉浸音乐" aria-label="沉浸音乐">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="cloud-player-card" id="cloudPlayer" role="group" aria-label="云音乐播放器">
+          <div class="cp-glow" aria-hidden="true"></div>
+          <div class="cp-top">
+            <div class="cp-disc" id="cpDisc">
+              <img id="cpCover" src="assets/images/album_boli.jpg" alt="专辑封面" draggable="false">
+              <span class="cp-hole" aria-hidden="true"></span>
+            </div>
+            <div class="cp-info">
+              <span class="cp-badge">CLOUD MUSIC</span>
+              <h3 class="cp-title" id="cpTitle">玻璃</h3>
+              <p class="cp-artist" id="cpArtist">Gareth.T</p>
+            </div>
+          </div>
+          <p class="cp-lyric"><span id="cpLyric">夜色像玻璃，透明得能看见心事</span><span class="cp-cursor" aria-hidden="true"></span></p>
+          <div class="cp-progress-row">
+            <span class="cp-time" id="cpCurrent">0:00</span>
+            <input type="range" class="cp-range" id="cpProgress" min="0" max="100" value="0" aria-label="播放进度">
+            <span class="cp-time" id="cpDuration">3:43</span>
+          </div>
+          <div class="cp-transport">
+            <button class="cp-btn" id="cpPrev" type="button" title="上一首" aria-label="上一首">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+            </button>
+            <button class="cp-play" id="cpPlay" type="button" title="播放" aria-label="播放">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <button class="cp-btn" id="cpNext" type="button" title="下一首" aria-label="下一首">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6v12z"/></svg>
+            </button>
+          </div>
+          <div class="cp-hint">点击卡片进入沉浸播放页 <span aria-hidden="true">→</span></div>
+        </article>
+      </section>
+
+      <!-- 跑马灯 -->
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>春日看山</span><span class="m-dot">✦</span>
+          <span>夏日看海</span><span class="m-dot">✦</span>
+          <span>秋日看林</span><span class="m-dot">✦</span>
+          <span>冬日看雪</span><span class="m-dot">✦</span>
+          <span>写给四季的情书</span><span class="m-dot">✦</span>
+          <span>小满即安</span><span class="m-dot">✦</span>
+          <span>春日看山</span><span class="m-dot">✦</span>
+          <span>夏日看海</span><span class="m-dot">✦</span>
+          <span>秋日看林</span><span class="m-dot">✦</span>
+          <span>冬日看雪</span><span class="m-dot">✦</span>
+          <span>写给四季的情书</span><span class="m-dot">✦</span>
+          <span>小满即安</span><span class="m-dot">✦</span>
+        </div>
+      </div>
+
+      <!-- 四季便签 · 便利贴 + 扇子照片墙 -->
+      <h2 class="section-title">
+        <span class="title-icon" role="img" aria-label="便签">📝</span>
+        四季便签
+      </h2>
+      <div class="notes-split">
+        <div class="note-wall" id="noteWall">
+          <article class="sticky-note note-mint" style="--tilt:-2.2deg">
+            <span class="sticky-note__tape" aria-hidden="true"></span>
+            <p>春天的雨停在傍晚，窗台上的新茶还冒着热气。🍃</p>
+            <footer><span>春 · 04.02</span><span class="note-dot"></span></footer>
+          </article>
+          <article class="sticky-note note-peach" style="--tilt:1.8deg">
+            <span class="sticky-note__tape" aria-hidden="true"></span>
+            <p>海边的风把书页翻乱了，我索性合上书，听了一下午浪。🌊</p>
+            <footer><span>夏 · 07.18</span><span class="note-dot"></span></footer>
+          </article>
+          <article class="sticky-note note-rose" style="--tilt:-1.4deg">
+            <span class="sticky-note__tape" aria-hidden="true"></span>
+            <p>银杏落在肩上的那一秒，忽然觉得秋天很轻。🍂</p>
+            <footer><span>秋 · 10.26</span><span class="note-dot"></span></footer>
+          </article>
+          <article class="sticky-note note-sky" style="--tilt:2deg">
+            <span class="sticky-note__tape" aria-hidden="true"></span>
+            <p>雪夜里只开了一盏灯，屋里就暖得像春天。❄️</p>
+            <footer><span>冬 · 01.09</span><span class="note-dot"></span></footer>
+          </article>
+        </div>
+        <div class="fan-stage">
+          <div class="fan-deck" id="fanDeck" aria-label="精选照片扇"></div>
+          <p class="fan-hint">悬停展开 · 点击进入相册</p>
+        </div>
+      </div>
 
       <!-- 文章列表 -->
       <h2 class="section-title">
@@ -55,8 +208,8 @@
         四季旅行
       </h2>
       <div class="travel-preview" id="travelPreview"></div>
-      <div style="text-align:center;margin-top:8px">
-        <a href="travel.html" class="btn btn-ghost">查看全部游记 →</a>
+      <div style="margin-top:24px">
+        <a href="travel.html" class="btn btn-ghost">查看全部游记 <span class="btn-arrow">→</span></a>
       </div>
 
       <!-- 音乐播放器入口提示 -->
@@ -64,14 +217,18 @@
         <span class="title-icon" role="img" aria-label="音符">🎵</span>
         此刻在听
       </h2>
-      <div class="card">
-        <div class="card-body" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
-          <div style="font-size:36px" role="img" aria-label="耳机">🎧</div>
-          <div style="flex:1;min-width:200px">
-            <h3 style="font-size:16px;margin-bottom:4px">底部播放器正在为你挑选四季音乐</h3>
-            <p class="text-muted text-sm">点击右下角的列表图标，选择一首契合当下心境的曲子，让它陪你读完这一页。</p>
-          </div>
-          <button class="btn" onclick="document.getElementById('playlistToggle').click()">打开播放列表</button>
+      <div class="music-cta">
+        <div class="music-cta-icon" aria-hidden="true">
+          <span class="music-cta-groove"></span>
+          <span class="music-cta-mark">♪</span>
+        </div>
+        <div class="music-cta-copy">
+          <h3>沉浸音乐厅</h3>
+          <p class="text-muted text-sm">走进唱片旋转的音乐页：同步歌词、完整播放列表，以及一张会转的黑胶唱片。</p>
+        </div>
+        <div class="music-cta-actions">
+          <a href="music.html" class="btn btn-sm">进入音乐页 <span class="btn-arrow">→</span></a>
+          <button class="btn btn-ghost btn-sm" onclick="Player.expand(true)">播放列表</button>
         </div>
       </div>
 
@@ -97,14 +254,24 @@
               <p class="article-excerpt">${App.escapeHtml(a.excerpt)}</p>
             </div>
             <div class="article-meta">
-              <span class="meta-item">📅 ${a.date}</span>
-              <span class="meta-item">📁 ${App.escapeHtml(a.category)}</span>
-              <span class="meta-item">👁 ${App.formatViews(a.views)}</span>
+              <span class="meta-item">${a.date.replace(/-/g, ".")}</span>
+              <span class="meta-item">${App.escapeHtml(a.category)}</span>
+              <span class="meta-item">${App.formatViews(a.views)} 阅读</span>
               ${a.tags.map(t => `<span class="tag">${App.escapeHtml(t)}</span>`).join("")}
             </div>
           </div>
         </article>
       `).join("");
+
+      // Hero 主视觉跟随最新文章
+      const all = DB.getArticles().sort((a, b) => b.date.localeCompare(a.date));
+      if (all.length) {
+        const top = all[0];
+        const photo = document.getElementById("heroPhoto");
+        if (photo) photo.style.backgroundImage = `url('${top.cover}')`;
+        document.getElementById("heroNo").textContent = "No." + String(top.id).padStart(2, "0");
+        document.getElementById("heroCaption").textContent = `${App.escapeHtml(top.category)} · ${App.escapeHtml(top.title)}`;
+      }
 
       // 精选相册
       const albums = DB.getAlbums();
@@ -113,10 +280,31 @@
           <div class="album-cover" style="background-image:url('${a.cover}')"></div>
           <div class="album-info">
             <h4>${App.escapeHtml(a.title)}</h4>
-            <span>${a.photos.length} 张照片 · ${a.season}</span>
+            <span>${a.photos.length} Photos · ${a.season}</span>
           </div>
         </div>
       `).join("");
+
+      // 照片扇：从相册中挑选照片，悬停展开
+      const fanPhotos = [];
+      albums.forEach(a => {
+        (a.photos || []).slice(0, 2).forEach(p => fanPhotos.push({
+          cover: p.cover,
+          title: p.title,
+          albumId: a.id
+        }));
+      });
+      const fanList = fanPhotos.slice(0, 5);
+      const fanEl = document.getElementById("fanDeck");
+      if (fanEl && fanList.length) {
+        const mid = (fanList.length - 1) / 2;
+        fanEl.innerHTML = fanList.map((p, i) => {
+          const offset = i - mid;
+          return `<button class="fan-card" type="button" aria-label="${App.escapeHtml(p.title)}"
+            style="--o:${offset};--d:${Math.round(Math.abs(offset) * 40)}ms;background-image:url('${p.cover}')"
+            onclick="location.href='album.html?id=${p.albumId}'"></button>`;
+        }).join("");
+      }
 
       // 四季旅行预览（最新 4 篇游记）
       const travelPosts = DB.getTravelPosts().sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
@@ -125,17 +313,28 @@
         <div class="travel-preview-card" onclick="location.href='travel-detail.html?id=${p.id}'">
           <div class="tp-cover" style="background-image:url('${p.cover}')"></div>
           <div class="tp-info">
-            <h4>${seasonIcon[p.season]} ${App.escapeHtml(p.title)}</h4>
-            <p>${App.escapeHtml(p.excerpt)}</p>
-            <div class="tp-meta">${p.date} · ${p.views} 次阅读</div>
+            <div>
+              <h4>${seasonIcon[p.season]} ${App.escapeHtml(p.title)}</h4>
+              <p>${App.escapeHtml(p.excerpt)}</p>
+            </div>
+            <div class="tp-meta">${p.date.replace(/-/g, ".")} · ${p.views} 阅读</div>
           </div>
         </div>
       `).join("");
+
+      // Hero 数据
+      const stat = (id, n) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = String(n).padStart(2, "0");
+      };
+      stat("statArticles", all.length);
+      stat("statAlbums", albums.length);
+      stat("statTravel", DB.getTravelPosts().length);
     })();
   </script>
 
 
-  <!-- 科技感装饰层 -->
+  <!-- 装饰层（颗粒质感由 CSS 提供） -->
   <div class="tech-corner tech-tl" aria-hidden="true"></div>
   <div class="tech-corner tech-tr" aria-hidden="true"></div>
   <div class="tech-corner tech-bl" aria-hidden="true"></div>
