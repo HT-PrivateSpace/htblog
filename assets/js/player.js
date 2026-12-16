@@ -653,14 +653,18 @@ const Player = {
     return entries;
   },
 
-  // 自动加载 assets/lyrics/ 下的同名 .lrc 歌词文件
+  // 自动加载 assets/lyrics/ 下的同名 .lrc 歌词文件（线上优先 CDN，失败回退本地）
   loadLocalLyrics(track, index) {
     if (!track || track._lrcTried) return;
     track._lrcTried = true;
     const base = (track.src || "").split("/").pop().replace(/\.[^.]+$/, "");
     if (!base) return;
-    fetch("assets/lyrics/" + base + ".lrc", { cache: "no-store" })
-      .then(res => (res.ok ? res.text() : ""))
+    const rel = "assets/lyrics/" + base + ".lrc";
+    const cdn = this.resolveTrackSrc(rel);
+    const fetchText = (url, fallback) => fetch(url, { cache: "no-store" })
+      .then(res => (res.ok ? res.text() : (fallback ? fetchText(fallback, null) : "")))
+      .catch(() => (fallback ? fetchText(fallback, null) : ""));
+    fetchText(cdn, cdn !== rel ? rel : null)
       .then(raw => {
         const parsed = this.parseLrc(raw);
         if (!parsed.length) return;
