@@ -1,0 +1,864 @@
+/* =========================================================
+   小满即安 · 琉璃四季 精修层 v4  (beautify.css)
+   加载顺序：所有样式表之后（位于 glass.css 之后）
+   原则：提升可读性 · 统一玻璃质感 · 强化层级 · 克制的细节
+   ========================================================= */
+
+/* ============ 0. 设计令牌 ============ */
+:root,
+[data-theme="spring"],
+[data-theme="summer"],
+[data-theme="autumn"],
+[data-theme="winter"] {
+  --text-secondary: #34456b;
+  --text-muted: #52628a;
+  --ink: #0f1b33;
+  --paper-glass: rgba(255, 255, 255, 0.46);
+  --paper-glass-strong: rgba(255, 255, 255, 0.62);
+  --paper-border: rgba(255, 255, 255, 0.66);
+  --paper-shadow: 0 24px 56px -28px rgba(38, 52, 112, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --paper-shadow-hover: 0 34px 70px -28px rgba(38, 52, 112, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --radius-card: 22px;
+}
+
+:root, [data-theme="spring"] { --accent-ink: #0f766e; --accent-2-ink: #1d4ed8; }
+[data-theme="summer"] { --accent-ink: #1d4ed8; --accent-2-ink: #6d28d9; }
+[data-theme="autumn"] { --accent-ink: #4f46e5; --accent-2-ink: #0369a1; }
+[data-theme="winter"] { --accent-ink: #0369a1; --accent-2-ink: #4f46e5; }
+
+[data-dark="true"] {
+  --text-primary: #f1f4ff;
+  --text-secondary: #cdd6ec;
+  --text-muted: #9fb0d6;
+  --ink: #f1f4ff;
+  --accent-ink: var(--accent);
+  --accent-2-ink: var(--accent-2);
+  --paper-glass: rgba(22, 30, 58, 0.56);
+  --paper-glass-strong: rgba(26, 36, 68, 0.72);
+  --paper-border: rgba(255, 255, 255, 0.14);
+  --paper-shadow: 0 26px 60px -28px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --paper-shadow-hover: 0 36px 74px -28px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+/* ============ 1. 基础排版 ============ */
+html, body { font-size: 15.5px; line-height: 1.8; }
+
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+a { color: var(--accent-ink); }
+a:hover { color: var(--accent-hover); }
+
+::selection { background: var(--accent); color: #fff; }
+
+/* 背景：在模糊风景之上加一层极轻的暗角，让版心更聚焦 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(20, 30, 70, 0.14) 100%);
+}
+[data-dark="true"] body::before {
+  background: radial-gradient(120% 90% at 50% 40%, transparent 50%, rgba(0, 0, 0, 0.42) 100%);
+}
+
+/* 页面引导语：衬线引言感 */
+.page-greeting {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  color: var(--text-secondary);
+  letter-spacing: 0.04em;
+}
+.page-greeting::before { color: var(--accent-ink); }
+
+/* ============ 2. 顶部导航 ============ */
+.site-header { top: 14px; }
+
+.site-header .container {
+  height: 60px;
+  padding: 0 10px 0 14px;
+  gap: 14px;
+  background: var(--paper-glass);
+  border: 1px solid var(--paper-border);
+  box-shadow: var(--paper-shadow);
+  backdrop-filter: blur(26px) saturate(190%);
+  -webkit-backdrop-filter: blur(26px) saturate(190%);
+}
+
+.logo-mark {
+  border-radius: 12px;
+  background: var(--accent-gradient);
+  box-shadow: 0 8px 18px -8px var(--accent), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.logo-name { font-size: 18px; letter-spacing: 0.16em; color: var(--text-primary); }
+.logo-sub { color: var(--text-muted); letter-spacing: 0.32em; }
+
+.site-nav { gap: 2px; }
+
+.site-nav a {
+  padding: 8px 14px;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  border-radius: var(--radius-pill);
+}
+
+.site-nav a:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.42);
+}
+[data-dark="true"] .site-nav a:hover { background: rgba(255, 255, 255, 0.08); }
+
+.site-nav a.active {
+  color: var(--accent-ink);
+  background: var(--paper-glass-strong);
+  font-weight: 700;
+  box-shadow: 0 8px 20px -12px rgba(38, 52, 112, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+[data-dark="true"] .site-nav a.active {
+  color: var(--accent);
+  box-shadow: 0 8px 20px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.theme-switcher {
+  background: rgba(255, 255, 255, 0.3);
+  border-color: var(--paper-border);
+}
+[data-dark="true"] .theme-switcher { background: rgba(255, 255, 255, 0.06); }
+
+.theme-btn.active {
+  background: var(--paper-glass-strong);
+  box-shadow: 0 2px 8px rgba(38, 52, 112, 0.18), inset 0 0 0 1px var(--paper-border);
+}
+
+.dark-toggle, .menu-toggle {
+  background: rgba(255, 255, 255, 0.36);
+  border-color: var(--paper-border);
+  color: var(--text-secondary);
+}
+[data-dark="true"] .dark-toggle, [data-dark="true"] .menu-toggle {
+  background: rgba(255, 255, 255, 0.08);
+}
+.dark-toggle:hover, .menu-toggle:hover { color: var(--accent-ink); border-color: var(--accent-border); }
+
+/* ============ 3. 按钮 / 标签 / 表单 ============ */
+.btn {
+  padding: 12px 26px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  background: var(--accent-gradient);
+  box-shadow: 0 12px 28px -14px var(--accent), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+.btn:hover {
+  box-shadow: 0 18px 36px -14px var(--accent), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.btn-ghost {
+  background: var(--paper-glass);
+  color: var(--text-primary);
+  border: 1px solid var(--paper-border);
+  box-shadow: var(--paper-shadow);
+}
+.btn-ghost:hover {
+  background: var(--paper-glass-strong);
+  color: var(--text-primary);
+  border-color: var(--accent-border);
+  box-shadow: var(--paper-shadow-hover);
+}
+
+.btn-sm { padding: 8px 16px; font-size: 13px; }
+.btn-lg { padding: 15px 34px; font-size: 15px; }
+
+.tag {
+  padding: 4px 11px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+}
+.tag:hover { color: #fff; }
+
+.filter-btn { font-size: 13px; padding: 8px 18px; color: var(--text-secondary); }
+
+.form-input, .form-textarea, .form-select {
+  background: var(--paper-glass);
+  border: 1px solid var(--paper-border);
+  font-size: 15px;
+  color: var(--text-primary);
+}
+.form-input::placeholder, .form-textarea::placeholder { color: var(--text-muted); }
+
+.page-btn { font-size: 13.5px; color: var(--text-secondary); }
+
+/* ============ 4. 页面标题 / 章节标题 ============ */
+.page-title {
+  font-size: clamp(34px, 4.4vw, 46px);
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+}
+.page-title::after {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+.page-subtitle { font-size: 15px; color: var(--text-muted); line-height: 1.8; }
+
+.section-title {
+  font-size: clamp(22px, 2.4vw, 27px);
+  letter-spacing: 0.05em;
+  margin: 64px 0 26px;
+  gap: 14px;
+}
+
+.section-title::before {
+  content: counter(sec, decimal-leading-zero);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--accent-ink);
+  background: var(--paper-glass-strong);
+  border: 1px solid var(--accent-border);
+  padding: 4px 11px;
+  box-shadow: 0 6px 14px -10px rgba(38, 52, 112, 0.5);
+}
+
+.section-title::after {
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent-border), transparent 85%);
+}
+
+/* emoji 图标统一装进小圆角芯片，看起来更整齐 */
+.title-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 11px;
+  font-size: 16px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  filter: saturate(0.95);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* ============ 5. 首页 Hero ============ */
+.hero-section {
+  margin: 18px 0 30px;
+  padding: clamp(30px, 4vw, 56px) clamp(24px, 4vw, 60px);
+  border-radius: 30px;
+  background: var(--paper-glass);
+  border: 1px solid var(--paper-border);
+  box-shadow: var(--paper-shadow);
+  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+}
+
+.hero-section::before {
+  inset: -30% -10% auto auto;
+  width: 58%;
+  height: 130%;
+  background: radial-gradient(circle at 60% 40%, var(--accent-soft) 0%, transparent 62%);
+}
+
+.hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+  font-weight: 500;
+}
+.hero-eyebrow .dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+  animation: hero-dot 2.6s ease-in-out infinite;
+}
+@keyframes hero-dot {
+  0%, 100% { box-shadow: 0 0 0 4px var(--accent-soft); }
+  50% { box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.12); }
+}
+
+.hero-title {
+  font-size: clamp(58px, 8.6vw, 112px);
+  line-height: 1.02;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+}
+
+.hero-title em {
+  background: linear-gradient(120deg, var(--accent) 0%, var(--accent-2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 12px 26px var(--accent-soft));
+}
+
+.hero-amp { color: var(--accent-2); opacity: 0.9; }
+
+.hero-desc {
+  margin-top: 26px;
+  font-size: 16px;
+  line-height: 1.95;
+  color: var(--text-secondary);
+  max-width: 30em;
+}
+
+.hero-actions { margin-top: 32px; gap: 12px; }
+
+.hero-stats {
+  gap: 12px;
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+
+.hero-stats > div {
+  flex: 1;
+  min-width: 96px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: var(--paper-glass-strong);
+  border: 1px solid var(--paper-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+[data-dark="true"] .hero-stats > div { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1); }
+
+.hero-stats dt { font-size: 10px; letter-spacing: 0.22em; color: var(--text-muted); }
+.hero-stats dd { font-size: 30px; font-weight: 700; color: var(--accent-ink); letter-spacing: 0.02em; }
+
+/* 照片：明信片纸框 + 胶带 + 轻微漂浮 */
+.hero-visual { animation: hero-float 7s ease-in-out infinite; }
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.hero-photo {
+  border-radius: 20px;
+  border: 7px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 40px 80px -34px rgba(20, 30, 70, 0.55),
+    0 18px 36px -18px rgba(20, 30, 70, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.4);
+  transform: rotate(1.8deg);
+}
+[data-dark="true"] .hero-photo {
+  border-color: rgba(255, 255, 255, 0.86);
+  box-shadow:
+    0 40px 80px -34px rgba(0, 0, 0, 0.8),
+    0 18px 36px -18px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  width: 92px;
+  height: 26px;
+  margin-left: -46px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 3px 8px rgba(20, 30, 70, 0.12);
+  transform: rotate(-3deg);
+  pointer-events: none;
+}
+.hero-photo { position: relative; }
+
+.hero-visual figcaption {
+  margin-top: 18px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--text-muted);
+}
+.hero-visual figcaption span { color: var(--accent-ink); font-weight: 600; }
+
+.hero-glyph { opacity: 0.085; }
+
+/* ============ 6. 首页 Bento：个人卡片 / 云音乐卡片 ============ */
+.profile-card, .cloud-player-card {
+  padding: 28px;
+  border-radius: var(--radius-card);
+  background: var(--paper-glass);
+  border: 1px solid var(--paper-border);
+  box-shadow: var(--paper-shadow);
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+}
+
+.profile-card:hover, .cloud-player-card:hover {
+  box-shadow: var(--paper-shadow-hover);
+}
+
+.profile-hello { font-size: 11px; letter-spacing: 0.2em; color: var(--accent-ink); }
+.profile-name { font-size: 28px; letter-spacing: 0.06em; }
+.profile-bio { font-size: 14.5px; line-height: 1.85; color: var(--text-secondary); }
+.profile-stats b { font-size: 20px; color: var(--text-primary); }
+.profile-stats span { font-size: 11px; letter-spacing: 0.14em; color: var(--text-muted); }
+
+.profile-social a {
+  background: var(--paper-glass-strong);
+  color: var(--accent-ink);
+  border: 1px solid var(--paper-border);
+}
+.profile-social a:hover { background: var(--accent); color: #fff; border-color: transparent; }
+
+.cp-badge, .mp-badge {
+  font-size: 10px;
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+.cp-title { font-size: 24px; letter-spacing: 0.05em; }
+.cp-artist { font-size: 13px; color: var(--text-muted); }
+.cp-lyric { font-size: 14px; color: var(--text-secondary); }
+.cp-time { font-size: 11px; }
+.cp-hint { font-size: 10.5px; color: var(--text-muted); }
+.cloud-player-card:hover .cp-hint { color: var(--accent-ink); }
+
+/* ============ 7. 歌词栏 / 跑马灯 / 今日便签 ============ */
+.lyric-bar {
+  border-radius: 24px;
+  background: linear-gradient(120deg, rgba(18, 26, 56, 0.9), rgba(38, 34, 92, 0.84));
+  box-shadow: 0 26px 52px -26px rgba(18, 26, 56, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.lyric-text { font-size: 17px; letter-spacing: 0.14em; font-weight: 600; }
+
+.marquee {
+  padding: 13px 0;
+  border-radius: var(--radius-pill);
+  background: var(--paper-glass);
+  border: 1px solid var(--paper-border);
+  box-shadow: var(--paper-shadow);
+}
+.marquee__track span { font-size: 13px; letter-spacing: 0.3em; color: var(--text-secondary); }
+
+.healing-card {
+  border-radius: 14px 22px 22px 22px;
+  padding: 26px 32px 26px 34px;
+  background: var(--paper-glass);
+  border: 1px solid var(--paper-border);
+  border-left: 3px solid var(--accent);
+  box-shadow: var(--paper-shadow);
+  transform: rotate(-0.6deg);
+}
+.healing-card:hover { transform: rotate(0deg) translateY(-3px); box-shadow: var(--paper-shadow-hover); }
+.healing-card::before {
+  left: 46px;
+  width: 80px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(255, 255, 255, 0.9);
+}
+.healing-card__quote { font-size: clamp(18px, 2.2vw, 23px); line-height: 1.8; color: var(--text-primary); }
+.healing-card__source { color: var(--text-muted); }
+
+/* ============ 8. 卡片统一：文章 / 相册 / 旅行 / 专题 ============ */
+.article-item,
+.album-card,
+.travel-preview-card,
+.topic-card,
+.card,
+.related-card,
+.related-post-card,
+.contact-card,
+.wish-item,
+.message-item,
+.best-time-card,
+.travel-checklist,
+.travel-map-wrap,
+.message-form-card,
+.wish-form-card {
+  border-radius: var(--radius-card);
+  background: var(--paper-glass);
+  border: 1px solid var(--paper-border);
+  box-shadow: var(--paper-shadow);
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+}
+
+.article-item:hover,
+.travel-preview-card:hover,
+.topic-card:hover,
+.related-card:hover,
+.related-post-card:hover,
+.contact-card:hover,
+.wish-item:hover {
+  background: var(--paper-glass-strong);
+  border-color: var(--accent-border);
+  box-shadow: var(--paper-shadow-hover);
+}
+
+.album-card {
+  border-radius: 20px;
+  background: var(--accent-soft);
+  box-shadow: var(--paper-shadow);
+}
+
+/* —— 文章列表 —— */
+.article-list { gap: 16px; }
+
+.article-item {
+  grid-template-columns: 300px 1fr;
+  gap: 30px;
+  padding: 18px 22px 18px 18px;
+}
+
+.article-item .article-cover {
+  border-radius: 16px;
+  box-shadow: 0 10px 24px -14px rgba(20, 30, 70, 0.45);
+}
+
+.article-item .article-title {
+  font-size: clamp(21px, 2.3vw, 25px);
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+.article-item:hover .article-title { color: var(--accent-ink); }
+
+.article-item .article-excerpt {
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: var(--text-secondary);
+}
+
+.article-meta { font-size: 11.5px; letter-spacing: 0.06em; color: var(--text-muted); }
+.article-meta .meta-item + .meta-item::before { color: var(--accent-border); }
+.article-item::after { right: 22px; top: 20px; font-size: 18px; color: var(--accent-ink); }
+
+/* —— 精选相册 —— */
+.album-grid { gap: 14px; }
+.album-card .album-info { padding: 18px 20px; background: linear-gradient(transparent, rgba(12, 18, 36, 0.78)); }
+.album-card .album-info h4 { font-size: 17px; letter-spacing: 0.03em; }
+.album-card .album-info span { font-size: 10px; letter-spacing: 0.16em; }
+
+/* —— 四季旅行预览 —— */
+.travel-preview { gap: 14px; }
+.travel-preview-card .tp-cover { width: 136px; }
+.travel-preview-card .tp-info h4 { font-size: 15.5px; line-height: 1.5; }
+.travel-preview-card .tp-info p { font-size: 13px; color: var(--text-secondary); line-height: 1.7; }
+.travel-preview-card .tp-info .tp-meta { font-size: 10.5px; color: var(--text-muted); }
+
+/* —— 专题 / 季节日历 —— */
+.season-card, .topic-card { border-radius: var(--radius-card); border: 1px solid var(--paper-border); }
+.season-card .season-label { font-size: 22px; letter-spacing: 0.06em; }
+.season-card .season-count { font-size: 10.5px; letter-spacing: 0.14em; }
+.topic-card h3 { font-size: 19px; letter-spacing: 0.03em; }
+.topic-card p { font-size: 13px; line-height: 1.65; }
+.topic-card .topic-count { font-size: 10px; }
+
+/* ============ 9. 四季便签：真正的纸 ============ */
+.note-wall { gap: 22px; }
+
+.sticky-note {
+  border-radius: 6px 18px 18px 18px;
+  padding: 28px 20px 16px;
+  background: var(--note-paper);
+  border: 1px solid var(--note-paper-border);
+  box-shadow:
+    0 18px 34px -18px rgba(20, 30, 70, 0.45),
+    0 2px 4px rgba(20, 30, 70, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.sticky-note p {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--note-ink);
+  margin-bottom: 14px;
+}
+
+.sticky-note footer { font-size: 10.5px; letter-spacing: 0.14em; color: var(--note-ink-muted); }
+.note-dot { background: var(--accent-ink); box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4); }
+
+.sticky-note__tape {
+  top: -12px;
+  width: 84px;
+  height: 24px;
+  margin-left: -42px;
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 3px 8px rgba(20, 30, 70, 0.12);
+  transform: rotate(-2.5deg);
+}
+
+/* 四张便签的纸色（浅色模式：真正的彩色便签纸） */
+.note-mint { --note-paper: #e6f6ec; --note-paper-border: #cfe9d8; --note-ink: #1f3a2e; --note-ink-muted: #5a7a6a; }
+.note-peach { --note-paper: #fff0e3; --note-paper-border: #f6dcc4; --note-ink: #3d2a1a; --note-ink-muted: #8a6a4f; }
+.note-rose { --note-paper: #fce7ef; --note-paper-border: #f4d0de; --note-ink: #3a1f2b; --note-ink-muted: #8a5a6d; }
+.note-sky { --note-paper: #e4f0fb; --note-paper-border: #c9def2; --note-ink: #1c2f44; --note-ink-muted: #56708f; }
+
+/* 深色模式：深色纸，保留色相 */
+[data-dark="true"] .note-mint { --note-paper: #1b2a27; --note-paper-border: #2d4a42; --note-ink: #d9ebe2; --note-ink-muted: #8fb3a5; }
+[data-dark="true"] .note-peach { --note-paper: #2a2119; --note-paper-border: #4a3a2a; --note-ink: #f1e4d4; --note-ink-muted: #b99c82; }
+[data-dark="true"] .note-rose { --note-paper: #2a1c24; --note-paper-border: #4a3340; --note-ink: #f3dfe8; --note-ink-muted: #bd94a7; }
+[data-dark="true"] .note-sky { --note-paper: #1a2434; --note-paper-border: #2f4460; --note-ink: #dbe6f5; --note-ink-muted: #92aac8; }
+
+[data-dark="true"] .sticky-note {
+  box-shadow:
+    0 18px 34px -18px rgba(0, 0, 0, 0.7),
+    0 2px 4px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+[data-dark="true"] .sticky-note__tape { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.2); }
+
+/* 照片扇 */
+.fan-card {
+  border: 4px solid rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  box-shadow: 0 18px 38px rgba(20, 30, 70, 0.28);
+}
+[data-dark="true"] .fan-card { border-color: rgba(255, 255, 255, 0.86); box-shadow: 0 18px 38px rgba(0, 0, 0, 0.5); }
+.fan-hint { font-size: 10.5px; color: var(--text-muted); }
+
+/* ============ 10. 文章 / 游记详情 ============ */
+.article-detail .article-body,
+.travel-detail .detail-body {
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: var(--radius-card);
+  background: var(--paper-glass-strong);
+  border: 1px solid var(--paper-border);
+  box-shadow: var(--paper-shadow);
+  font-size: 16.5px;
+  line-height: 2.05;
+  color: var(--text-primary);
+}
+
+.article-detail .article-cover,
+.travel-detail .detail-cover {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--paper-border);
+  box-shadow: var(--paper-shadow);
+}
+
+.article-detail h1, .travel-detail h1 { letter-spacing: 0.02em; line-height: 1.35; }
+
+.article-detail .article-body h2,
+.travel-detail .detail-body h2 {
+  font-size: 24px;
+  margin: 44px 0 16px;
+  padding-left: 16px;
+  border-left: 3px solid var(--accent);
+  letter-spacing: 0.02em;
+}
+
+.article-detail .article-body blockquote,
+.travel-detail .detail-body blockquote {
+  font-size: 16.5px;
+  color: var(--text-secondary);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 14px 14px 0;
+}
+
+.article-detail .article-body pre {
+  border-radius: 16px;
+  background: #0d1226;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ============ 11. 留言板 / 许愿墙 / 关于页 ============ */
+.message-avatar {
+  background: var(--accent-gradient);
+  color: #fff;
+  box-shadow: 0 8px 16px -8px var(--accent);
+}
+.message-name { font-size: 15px; }
+.message-time { font-size: 10.5px; color: var(--text-muted); }
+.message-content { font-size: 15px; color: var(--text-secondary); }
+.message-reply { font-size: 14px; border-radius: 0 12px 12px 0; }
+
+.about-hero {
+  border-radius: 30px;
+  background: var(--paper-glass);
+  border: 1px solid var(--paper-border);
+  box-shadow: var(--paper-shadow);
+}
+.about-avatar {
+  border-radius: 28px;
+  background: var(--accent-gradient);
+  color: #fff;
+  box-shadow: 0 20px 36px -16px var(--accent);
+}
+.about-content {
+  font-size: 16px;
+  line-height: 2.1;
+  color: var(--text-secondary);
+}
+.contact-info strong { font-size: 14px; }
+.contact-info span { font-size: 12.5px; color: var(--text-muted); }
+
+.wish-item .wish-name { font-size: 14.5px; }
+.wish-item .wish-content { font-size: 14.5px; color: var(--text-secondary); }
+.wish-item .wish-time { font-size: 10px; color: var(--text-muted); }
+
+/* ============ 12. 首页底部状态栏 / 音乐入口 / 页脚 ============ */
+.site-dashboard {
+  border-radius: 22px;
+  background: linear-gradient(120deg, rgba(18, 26, 56, 0.9), rgba(38, 34, 92, 0.84));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 26px 52px -26px rgba(18, 26, 56, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.dash-label { font-size: 9.5px; color: #c7d2fe; }
+.dash-time { font-size: 19px; }
+.dash-info { font-size: 13px; color: rgba(235, 240, 255, 0.82); }
+.dash-links a { font-size: 12px; color: rgba(235, 240, 255, 0.85); }
+
+.music-cta {
+  border-radius: var(--radius-card);
+  background: var(--paper-glass);
+  border: 1px solid var(--paper-border);
+  box-shadow: var(--paper-shadow);
+}
+.music-cta-copy h3 { font-size: 19px; }
+.music-cta-copy p { font-size: 14px; color: var(--text-secondary); }
+
+.site-footer { margin-top: 56px; }
+.footer-text { font-size: 11.5px; letter-spacing: 0.12em; color: rgba(235, 240, 255, 0.62); }
+.footer-links { font-size: 13px; }
+
+/* ============ 13. 治愈角落 / 时光相册 / 地图 ============ */
+body .heal-hero, body .daily-card, body .quote-card, body .weather-item, body .soft-letter,
+body .personality-card, body .mbti-result, body .blind-box-result {
+  background: var(--paper-glass);
+  border: 1px solid var(--paper-border);
+  box-shadow: var(--paper-shadow);
+  backdrop-filter: blur(26px) saturate(185%);
+  -webkit-backdrop-filter: blur(26px) saturate(185%);
+}
+
+.timeline-group h3 { font-size: 20px; letter-spacing: 0.03em; }
+.timeline-photo, .gallery-photo {
+  border-radius: 18px;
+  border: 1px solid var(--paper-border);
+  box-shadow: var(--paper-shadow);
+}
+.timeline-photo:hover, .gallery-photo:hover { box-shadow: var(--paper-shadow-hover); }
+
+.travel-map {
+  border-radius: 18px;
+  border-color: var(--paper-border);
+  background:
+    linear-gradient(rgba(127, 127, 127, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(127, 127, 127, 0.08) 1px, transparent 1px),
+    var(--accent-soft);
+  background-size: 44px 44px, 44px 44px, 100% 100%;
+}
+
+.map-legend-item { font-size: 11px; color: var(--text-secondary); }
+
+/* ============ 14. 浮层：设置面板 / 播放器 / 提示 ============ */
+.settings-panel, .playlist-panel, .season-toast {
+  background: var(--paper-glass-strong);
+  border: 1px solid var(--paper-border);
+  box-shadow: var(--paper-shadow-hover);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+}
+.settings-panel { border-radius: 22px; }
+.settings-row { font-size: 13px; color: var(--text-secondary); }
+.settings-btn { font-size: 12px; }
+.whitenoise-title { font-size: 11px; }
+.whitenoise-btn { font-size: 11px; }
+
+.settings-toggle, .tech-toggle {
+  background: var(--paper-glass-strong);
+  border: 1px solid var(--paper-border);
+  box-shadow: var(--paper-shadow);
+  opacity: 0.9;
+}
+
+.player-resume-chip {
+  background: var(--paper-glass-strong);
+  border: 1px solid var(--paper-border);
+  color: var(--accent-ink);
+  box-shadow: var(--paper-shadow);
+}
+
+/* 悬浮播放窗 */
+.player-bar.player-window {
+  background: var(--paper-glass-strong);
+  border: 1px solid var(--paper-border);
+  box-shadow: var(--paper-shadow-hover);
+  backdrop-filter: blur(28px) saturate(195%);
+  -webkit-backdrop-filter: blur(28px) saturate(195%);
+}
+.player-window .player-title { font-size: 14px; }
+.player-window .playlist-panel {
+  background: var(--paper-glass-strong);
+  border-color: var(--paper-border);
+}
+
+/* ============ 15. 情绪入口 ============ */
+.emotion-entry__card {
+  border-radius: 32px;
+  background: var(--paper-glass-strong);
+  border: 1px solid var(--paper-border);
+  box-shadow: var(--paper-shadow-hover);
+  backdrop-filter: blur(32px) saturate(185%);
+  -webkit-backdrop-filter: blur(32px) saturate(185%);
+}
+.emotion-entry__greeting { letter-spacing: 0.06em; }
+.emotion-entry__breath { background: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 30px var(--accent); }
+
+/* ============ 16. 响应式 ============ */
+@media (max-width: 1024px) {
+  .article-item { grid-template-columns: 240px 1fr; gap: 24px; }
+}
+
+@media (max-width: 768px) {
+  html, body { font-size: 15px; }
+  .site-header { top: 8px; }
+  .site-header .container { height: 56px; padding: 0 8px 0 10px; }
+  .logo-name { font-size: 16px; }
+  .hero-section { padding: 26px 20px; border-radius: 24px; }
+  .hero-title { font-size: clamp(50px, 15vw, 76px); }
+  .hero-desc { font-size: 15px; }
+  .hero-photo { border-width: 5px; border-radius: 16px; }
+  .hero-photo::after { width: 72px; height: 20px; top: -12px; margin-left: -36px; }
+  .hero-stats > div { padding: 12px 14px; }
+  .hero-stats dd { font-size: 26px; }
+  .section-title { margin: 48px 0 22px; }
+  .title-icon { width: 30px; height: 30px; font-size: 15px; }
+  .article-item { grid-template-columns: 1fr; gap: 16px; padding: 14px; }
+  .article-item .article-title { font-size: 20px; }
+  .article-item .article-excerpt { font-size: 14px; }
+  .article-meta { font-size: 11px; }
+  .note-wall { gap: 18px; }
+  .sticky-note { padding: 24px 16px 14px; }
+  .article-detail .article-body, .travel-detail .detail-body { padding: 22px 18px; font-size: 16px; }
+  .lyric-text { font-size: 15px; }
+  .page-title { font-size: 30px; }
+}
+
+@media (max-width: 480px) {
+  .hero-stats { gap: 8px; }
+  .hero-stats > div { min-width: 0; padding: 10px 12px; }
+  .hero-stats dt { font-size: 9px; letter-spacing: 0.16em; }
+  .hero-stats dd { font-size: 22px; }
+  .note-wall { grid-template-columns: 1fr; }
+}
+
+/* ============ 17. 动效降级 ============ */
+@media (prefers-reduced-motion: reduce) {
+  .hero-visual, .hero-eyebrow .dot { animation: none; }
+}
+body[data-motion="reduced"] .hero-visual,
+body[data-motion="reduced"] .hero-eyebrow .dot { animation: none; }
